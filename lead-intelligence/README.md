@@ -59,7 +59,7 @@ Optional **paid** services that could raise coverage. **None are enabled**, and 
 ## Install and run locally
 
 ```bash
-cd smartspace-lead-intelligence
+cd lead-intelligence
 npm ci
 cp .env.example .env          # then edit: DATABASE_URL, SESSION_SECRET, CRAWLER_CONTACT
 npm run db:migrate            # creates the tables
