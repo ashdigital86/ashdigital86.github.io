@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Brand tokens. SmartSpace's exact brand colours could not be read from smartspacefm.io during the build,
+ * so these are a restrained navy/teal palette. Change --brand and --accent here to match the brand guide.
+ */
+:root {
+  --brand: #0f2a44;
+  --brand-fg: #ffffff;
+  --accent: #0e9384;
+  --accent-soft: #e6f4f2;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --border: #e3e7ed;
+  --text: #0f1723;
+  --muted: #5b6676;
+  --hot: #c2410c;
+  --hot-soft: #fff1e8;
+  --warm: #b45309;
+  --warm-soft: #fef6e4;
+  --cold: #4b5563;
+  --cold-soft: #f0f2f5;
+  --ok: #15803d;
+  --ok-soft: #e9f7ee;
+  --bad: #b91c1c;
+  --bad-soft: #fdecec;
+}
+
+.dark {
+  --brand: #8fb3d9;
+  --brand-fg: #0b1622;
+  --accent: #2dd4bf;
+  --accent-soft: #0f2e2c;
+  --bg: #0b1017;
+  --surface: #111822;
+  --surface-2: #17202c;
+  --border: #243040;
+  --text: #e6ebf1;
+  --muted: #92a0b2;
+  --hot: #fb923c;
+  --hot-soft: #3a1d0e;
+  --warm: #fbbf24;
+  --warm-soft: #33260b;
+  --cold: #a3acb9;
+  --cold-soft: #1c2430;
+  --ok: #4ade80;
+  --ok-soft: #0f2b19;
+  --bad: #f87171;
+  --bad-soft: #3a1414;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-hot: var(--hot);
+  --color-hot-soft: var(--hot-soft);
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+  --color-cold: var(--cold);
+  --color-cold-soft: var(--cold-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html, body { background: var(--bg); color: var(--text); }
+body { font-feature-settings: "cv11", "ss01"; }
+::selection { background: var(--accent-soft); }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.animate-in { animation: fade-in 180ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-in { animation: none; } }

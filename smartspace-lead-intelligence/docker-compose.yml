@@ -1,0 +1,51 @@
+# Runs PostgreSQL, the web app and the background worker on one machine.
+#   cp .env.example .env   (set SESSION_SECRET)
+#   docker compose up -d --build
+#   open http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: smartspace
+      POSTGRES_PASSWORD: smartspace
+      POSTGRES_DB: smartspace
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartspace"]
+      interval: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://smartspace:smartspace@db:5432/smartspace
+    command: ["npx", "tsx", "scripts/migrate.ts"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://smartspace:smartspace@db:5432/smartspace
+    ports:
+      - "3000:3000"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  worker:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://smartspace:smartspace@db:5432/smartspace
+    command: ["npx", "tsx", "worker/index.ts"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  pgdata:
