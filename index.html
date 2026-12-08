@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ash. Chromatic Future</title>
+<meta name="claude:search" content="A colourful portfolio website for Asmita Akram, a social media marketer and designer, led by electric blue on black. Visitors spin a 3D abstract sculpture, browse work by category such as social media posts, carousels, video editing, animation, branding and websites, and send a hiring message. It resembles a bold creative portfolio with kinetic type and colour-blocked sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium studio's personal site, confident and playful, never childish
+   IDEA a printed colour-blocked studio poster series: each section is a new sheet in one palette
+   PICTURE a draggable 3D sculpture of palette shapes in the blue hero; colour tiles per work category; the person's own samples at their true size
+   COLOUR electric blue dominant, obsidian and ivory grounds, pink, lime, violet, tangerine as full fields
+   TYPE Archivo variable (width + weight drive the kinetic type) + Inter
+   LAYOUT laptop: title left, sculpture right in one blue sheet; phone: title, sculpture, buttons */
+:root{color-scheme:light;--blue:#4D8DFF;--pink:#FF6B9D;--lime:#D4FF3F;--violet:#7955FF;--orange:#FF7139;--ivory:#F8F5ED;--ink:#111111;--disp:"Archivo",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.55 var(--text);overflow-x:clip}
+img,svg,canvas{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,64px);font-weight:800;font-stretch:112%}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.dark :focus-visible,footer :focus-visible{outline-color:var(--lime)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--lime);padding:10px 16px;z-index:99;font-weight:600}
+.skip:focus{top:12px}
+.band{padding-block:clamp(48px,7vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:var(--ivory);font:600 16px var(--text);text-decoration:none;cursor:pointer;border-radius:999px;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--blue);border-bottom:2px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:24px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);min-height:64px}
+.logo{font:800 28px var(--disp);letter-spacing:-.04em;text-decoration:none}
+.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:10px 14px;text-decoration:none;font-weight:500;border-radius:999px}
+.nav a:hover{background:var(--ink);color:var(--ivory)}
+.menu{display:none;margin-left:auto;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:transparent;font:600 15px var(--text)}
+/* hero */
+.hero{background:var(--blue);padding-top:clamp(32px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;max-width:1240px;margin:0 auto}
+.hero .role{font-weight:600;font-size:17px;margin-bottom:22px}
+.kin{font-size:clamp(56px,9.4vw,138px);font-weight:800;line-height:.92;letter-spacing:-.04em}
+.kin .w{display:inline-block;white-space:nowrap}
+.kin .c{display:inline-block;font-variation-settings:"wdth" 100,"wght" 800;transition:font-variation-settings .25s}
+.kin .hi{background:var(--ink);color:var(--lime);padding:0 .12em .06em;margin-left:-.04em;display:inline-block;margin-top:.08em}
+.lede{font-size:19px;margin:28px 0 30px;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;height:clamp(380px,46vw,620px);cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .tools{position:absolute;right:0;bottom:22px;display:flex;gap:8px}
+.chip{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:var(--ivory);color:var(--ink);font:600 15px var(--text);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+.hint{position:absolute;left:0;bottom:30px;font-size:14px;font-weight:500}
+.blocks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.blocks div{height:clamp(44px,6vw,84px);display:grid;place-items:center;border-right:2px solid var(--ink)}
+.blocks div:last-child{border-right:0}
+/* marquee */
+.marq{background:var(--ink);color:var(--lime);overflow:hidden;padding:18px 0;border-block:2px solid var(--ink)}
+.track{display:flex;width:max-content;font:800 clamp(34px,5vw,64px)/1 var(--disp);font-stretch:125%;letter-spacing:-.02em;white-space:nowrap}
+.track span{padding-right:.6em}
+.track i{font-style:normal;color:var(--pink)}
+/* work */
+.work .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font:16px var(--text);background:#fff;width:210px}
+.count{font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;perspective:1200px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;animation:rise .6s both}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.card .art{aspect-ratio:4/3;border-bottom:2px solid var(--ink)}
+.card .art g{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art g,.card:focus-visible .art g{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}
+.card .meta{padding:18px 20px 20px;display:grid;gap:6px}
+.card .row{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.tag{font-weight:600}
+.empty{padding:48px;border:2px dashed var(--ink);border-radius:20px;text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+/* dialog */
+dialog{border:2px solid var(--ink);border-radius:24px;padding:0;width:min(1240px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--ivory);color:var(--ink)}
+dialog::backdrop{background:rgba(17,17,17,.72)}
+.dl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.dl .art{min-height:320px;border-right:2px solid var(--ink)}
+.dl .art svg{width:100%;height:100%}
+.dl .body{padding:32px;display:grid;gap:14px;align-content:start}
+.dl dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+.dl dt{font-weight:600}
+.dl dd{margin:0}
+.dnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* category tiles + media */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.ctop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding:clamp(24px,3vw,40px);border-radius:24px;margin-bottom:24px}
+.ctop h3{font-size:clamp(32px,4.4vw,56px);font-stretch:112%}
+.ctop p{margin:10px 0 0}
+.media{display:flex;gap:16px;align-items:flex-start}
+.media .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.media figure{margin:0;background:#1a1a1a;border:2px solid #3a3a3a;border-radius:16px;overflow:hidden}
+.media img,.media video{width:100%;height:auto;display:block;background:#000}
+.media button{all:unset;cursor:zoom-in;display:block}
+.media button:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+.site{display:grid;gap:40px;align-content:space-between;min-height:220px;padding:24px;background:var(--blue);color:var(--ink);text-decoration:none;font:800 clamp(24px,3vw,34px)/1.05 var(--disp)}
+.site b{font:600 16px var(--text)}
+.site:hover{background:var(--lime)}
+.site:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+.media figcaption{padding:12px 14px;font-size:14px}
+.media figcaption b{display:block;font-size:16px}
+.lb{display:grid;gap:12px;padding:16px}
+.media figcaption a{color:var(--lime)}
+.lb .tall{max-height:76vh;overflow:auto;border:2px solid #3a3a3a;border-radius:12px}
+.lb .tall img{max-height:none;width:100%}
+.lb img,.lb video{max-width:100%;max-height:80vh;margin:0 auto;display:block;height:auto}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.port{aspect-ratio:4/5;border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--violet)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:24px}
+.facts div{border:2px solid var(--ink);border-radius:16px;padding:16px;background:#fff}
+.facts b{display:block;font:700 17px var(--disp)}
+/* contact */
+.contact{background:var(--blue)}
+.cgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.next{list-style:none;padding:0;margin:28px 0;display:grid;gap:12px}
+.next li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.next span{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--ivory)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:600}
+form.lead{background:var(--ivory);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label,legend{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;font:16px var(--text);background:#fff;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+[aria-invalid=true]{border-color:#c4153e;background:#fff3f6}
+.err{color:#b0102f;font-size:14px;margin-top:4px;min-height:0}
+fieldset{border:0;padding:0;margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font-weight:500;cursor:pointer;background:#fff}
+.opts input:checked+span{background:var(--ink);color:var(--lime)}
+.opts input:focus-visible+span{outline:3px solid var(--violet);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:start;font-weight:400}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--violet);flex:none}
+.done{background:var(--ivory);border:2px solid var(--ink);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.done pre{white-space:pre-wrap;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px;font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+/* footer */
+footer{background:var(--ink);color:var(--ivory)}
+.fgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px}
+footer .logo{font-size:clamp(64px,12vw,170px);line-height:.8;display:block;color:var(--blue)}
+footer nav{display:grid;gap:4px}
+footer nav a{padding:6px 0;text-decoration:none}
+footer nav a:hover{color:var(--lime)}
+.fine{font-size:13px;opacity:.75;margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.hgrid,.about,.cgrid,.fgrid{grid-template-columns:1fr}.dl{grid-template-columns:1fr}.dl .art{border-right:0;border-bottom:2px solid var(--ink);min-height:240px}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--blue);border-bottom:2px solid var(--ink);padding:12px 16px;flex-direction:column}.nav.open{display:flex}.menu{display:inline-flex;align-items:center}.bar .btn{display:none}.stage{height:360px}.port{aspect-ratio:16/10}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.search{width:100%}.blocks div svg{width:26px}}
+/* black grounds in place of ivory and white surfaces */
+body,.work,.svchead,#about{background:var(--ink);color:var(--ivory)}
+.work :focus-visible,#about :focus-visible,.svchead :focus-visible,.lead :focus-visible,dialog :focus-visible{outline-color:var(--lime)}
+.card{background:#1a1a1a;border-color:#3a3a3a;color:var(--ivory)}
+.card .art{border-color:#3a3a3a}
+.card:focus-visible{outline-color:var(--lime)}
+.work .chip[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.search{border-color:var(--ivory)}
+.empty{border-color:var(--ivory)}
+.facts div{background:#1a1a1a;border-color:#3a3a3a}
+.port{border-color:#3a3a3a}
+form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
+.lead .btn,.done .btn{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.done .btn.ghost{background:transparent;color:var(--ivory);border-color:var(--ivory)}
+.opts input:checked+span{background:var(--lime);color:var(--ink)}
+.hero,.lime,.contact,header{color:var(--ink)}
+.opts span{color:var(--ink)}
+.lead .err{color:var(--pink)}
+.lead [aria-invalid=true]{border-color:var(--pink)}
+.dl .art{border-color:#3a3a3a}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="ash. home">ash.</a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn lime" href="#contact">Hire me</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="band hero" id="top" aria-labelledby="heroTitle">
+  <div class="hgrid">
+    <div>
+      <p class="role">Social media marketing &amp; design</p>
+      <h1 class="kin" id="heroTitle" aria-label="Made to stand out."><span class="w" data-k>Made to</span><br><span class="hi"><span class="w" data-k>stand out.</span></span></h1>
+      <p class="lede">Posts, Reels, graphics and websites made to stop the scroll and grow the brands behind them.</p>
+      <div class="cta"><a class="btn" href="#work">See my work ↗</a><a class="btn ghost" href="#contact">Hire me</a></div>
+    </div>
+    <div class="stage" id="stage" role="img" aria-label="Interactive 3D sculpture of a violet knot, pink ring, lime sphere and orange shapes. Drag to spin it.">
+      <svg id="fallback" viewBox="0 0 400 400" aria-hidden="true" hidden><circle cx="210" cy="200" r="120" fill="#7955FF"/><ellipse cx="210" cy="200" rx="170" ry="52" fill="none" stroke="#FF6B9D" stroke-width="22" transform="rotate(-28 210 200)"/><path d="M210 60 236 170 346 180 246 222 268 330 210 250 132 320 168 224 66 196 180 172Z" fill="#D4FF3F"/></svg>
+      <span class="hint">Drag to spin</span>
+      <div class="tools"><button class="chip" id="remix">Remix colours</button><button class="chip" id="spin" aria-pressed="true">Auto spin</button></div>
+    </div>
+  </div>
+  <div class="blocks" aria-hidden="true" style="margin-inline:calc(-1 * max(5vw,16px));margin-top:8px">
+    <div style="background:var(--lime)"><svg width="40" height="40"><circle cx="20" cy="20" r="18" fill="#111"/></svg></div>
+    <div style="background:var(--pink)"><svg width="56" height="40"><path d="M28 4 54 36H2Z" fill="#111"/></svg></div>
+    <div style="background:var(--violet)"><svg width="50" height="40"><rect x="8" y="6" width="34" height="28" fill="#111" transform="rotate(-14 25 20)"/></svg></div>
+    <div style="background:var(--orange);font:800 34px var(--disp)">Aa</div>
+    <div style="background:var(--ivory)"><svg width="44" height="44"><path d="M22 2v40M2 22h40" stroke="#111" stroke-width="6"/></svg></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band work" id="work" aria-labelledby="workTitle">
+  <div class="wrap">
+    <div class="head"><h2 id="workTitle">My work</h2><p style="margin:0">Pick a category to see the samples.</p></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Work categories"></div>
+    <div id="view" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="about" aria-labelledby="abTitle">
+  <div class="wrap about">
+    <div class="port" aria-hidden="true"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="400" height="500" fill="#7955FF"/><circle cx="200" cy="210" r="120" fill="#4D8DFF"/><path d="M70 500c0-90 60-150 130-150s130 60 130 150Z" fill="#111"/><circle cx="200" cy="200" r="70" fill="#F8F5ED"/><path d="M130 190a70 70 0 0 1 140 0c-30-18-110-18-140 0Z" fill="#111"/><rect x="290" y="60" width="70" height="70" fill="#D4FF3F" transform="rotate(14 325 95)"/><path d="M40 80 90 40 100 110Z" fill="#FF6B9D"/><circle cx="330" cy="400" r="34" fill="#FF7139"/></svg></div>
+    <div>
+      <h2 id="abTitle">Hi, I'm Asmita.</h2>
+      <p style="margin-top:20px;font-size:19px">I'm a social media marketer and designer. I plan, design and edit content for Instagram and every other feed, from a single post to a full campaign.</p>
+      <p>Around that content I build what a brand needs to grow: carousels, short-form video, animation, branding, logos and websites.</p>
+      <div class="facts">
+        <div><b>Design</b>Social posts, carousels, branding and logos</div>
+        <div><b>Video &amp; motion</b>Reels, short-form editing, animated posts</div>
+        <div><b>Web &amp; marketing</b>Website design, content planning, page management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="ctTitle">
+  <div class="wrap cgrid">
+    <div>
+      <h2 id="ctTitle">Hiring, or have a project in mind?</h2>
+      <ol class="next">
+        <li><span aria-hidden="true">✦</span><div><b>Send a message.</b> A few lines about the role or project.</div></li>
+        <li><span aria-hidden="true">●</span><div><b>Quick call.</b> A short chat to see if we are a fit.</div></li>
+        <li><span aria-hidden="true">▲</span><div><b>Get started.</b> Clear next steps and timings.</div></li>
+      </ol>
+      <div class="mail"><a href="mailto:ashdigital86@gmail.com">ashdigital86@gmail.com</a><button class="chip" id="copyMail">Copy email</button><span id="copied" aria-live="polite"></span></div>
+      <p style="margin-top:16px;font-weight:600">Instagram: <a href="https://www.instagram.com/ashdraftss._/" target="_blank" rel="noopener">@ashdraftss._ ↗</a></p>
+    </div>
+    <div id="formBox">
+      <form class="lead" id="lead" novalidate>
+        <div class="two">
+          <div><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required><div class="err" id="e-name"></div></div>
+          <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><div class="err" id="e-email"></div></div>
+        </div>
+        <div><label for="f-co">Company or brand</label><input id="f-co" name="company" type="text" autocomplete="organization"></div>
+        <fieldset><legend>What kind of work?</legend><div class="opts" id="f-svc"></div><div class="err" id="e-svc"></div></fieldset>
+        <div class="two">
+          <div><label for="f-budget">Type of role</label><select id="f-budget" name="budget"><option value="">Choose one</option><option>Full-time role</option><option>Part-time role</option><option>Freelance project</option><option>Contract</option></select></div>
+          <div><label for="f-time">Timeline</label><select id="f-time" name="timeline"><option value="">Choose a timeline</option><option>As soon as possible</option><option>1 – 3 months</option><option>3 – 6 months</option><option>Just exploring</option></select></div>
+        </div>
+        <div><label for="f-msg">Tell me about the role or project</label><textarea id="f-msg" name="message" required></textarea><div class="err" id="e-msg"></div></div>
+        <label class="consent"><input type="checkbox" id="f-ok" name="consent" required> I'm happy to be contacted about this enquiry.</label><div class="err" id="e-ok" style="margin-top:-12px"></div>
+        <div><button class="btn" type="submit">Send message ↗</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="logo" href="#top">ash.</a>
+      <nav aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="mailto:ashdigital86@gmail.com">ashdigital86@gmail.com</a><a href="https://www.instagram.com/ashdraftss._/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+      </div>
+    <div class="fine"><span>© 2026 Asmita Akram. Social media marketing &amp; design.</span></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div id="dBody"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const P={blue:'#4D8DFF',pink:'#FF6B9D',lime:'#D4FF3F',violet:'#7955FF',orange:'#FF7139',ivory:'#F8F5ED',ink:'#111111'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* Portfolio data: each category holds its own samples. Add an item as
+   {type:'image', src:'media/file.jpg', title:'', note:''} or {type:'video', src:'media/file.mp4', poster:'media/file-thumb.jpg', title:'', note:''}.
+   drive: links to the full files, e.g. Google Drive folders. {type:'link', url, title, note} shows a live website. */
+const CATS=[
+ {id:'social',t:'Social media posts',c:'blue',seed:7,d:'Feed posts, stories and graphics designed for Instagram and other platforms.',drive:[{l:'Post designs',u:'https://drive.google.com/drive/folders/1QEgCwBXCOLQ6PGMIdxWdW46sza6RmBfD'}],items:[
+  {type:'video',src:'media/dcc-case-study.mp4',poster:'media/dcc-case-study.jpg',title:'Drone Cleaning Company: case study post',note:'Animated results post for a hotel exterior project in Bolton, Ontario.'},
+  {type:'image',src:'media/pinkbeauty-trap-me.jpg',title:'Pink Beauty: how to trap me',note:'Playful product post with a car boot full of serums.'},
+  {type:'image',src:'media/core-beauty.jpg',title:'Core Beauty: lip gloss',note:'Product post with a styled 3D-look shot.'},
+  {type:'image',src:'media/fundamentals-coming-soon.jpg',title:'Fundamentals: Bounce Back coming soon',note:'Teaser post for a product launch, styled as a newspaper.'},
+  {type:'image',src:'media/dcc-what-we-clean.jpg',title:'Drone Cleaning Company: what we clean',note:'Post showing the building types the service covers.'},
+  {type:'image',src:'media/lyras-rings.jpg',title:'Lyrás: rings',note:'Moody jewellery post with the brand wordmark.'},
+  {type:'image',src:'media/pinkbeauty-free-serum.jpg',title:'Pink Beauty: free serum offer',note:'Promo post for a free gift with orders.'},
+  {type:'image',src:'media/cherry-nails.jpg',title:'Cherry reflective glass nails',note:'Editorial-style beauty post.'},
+  {type:'image',src:'media/dcc-notification.jpg',title:'Drone Cleaning Company: notification post',note:'The pitch told as a phone lock-screen notification.'},
+  {type:'image',src:'media/bonbon-birthday-cake.jpg',title:'Bonbon: Birthday Cake scent',note:'Product launch post with scent notes.'},
+  {type:'image',src:'media/ss-hidden-cost.jpg',title:'SmartSpace: the hidden cost of a poorly run building',note:'Infographic post for a facility management company.'},
+  {type:'image',src:'media/the-duo.jpg',title:'The Duo You Want vs The Duo You Need',note:'Two-panel comparison post for a lip gloss duo.'},
+  {type:'image',src:'media/lyras-collage.jpg',title:'Lyrás: watch collage',note:'Scrapbook-style collage post for a watch brand.'},
+  {type:'image',src:'media/dcc-where-we-clean.jpg',title:'Drone Cleaning Company: where we clean',note:'Map post of service markets across North America.'},
+  {type:'image',src:'media/imperium.jpg',title:'Imperium: fragrance',note:'Clean, high-contrast product post.'},
+  {type:'image',src:'media/august-calendar.jpg',title:'August photo calendar',note:'Lifestyle post styled as a phone calendar.'}
+ ]},
+ {id:'carousels',t:'Carousels',c:'violet',seed:23,wide:1,d:'Multi-slide Instagram carousels that keep people swiping.',drive:[{l:'Carousels',u:'https://drive.google.com/drive/folders/1kHEfW2gshCWAjPcyLP17AXzAYGOYfMD1'}],items:[
+  {type:'image',src:'media/carousel-ss-one-number-sm.jpg',title:'SmartSpace: one number, the whole building',note:'Six-slide introduction to a one-stop facility management service.',full:'media/carousel-ss-one-number.jpg'},
+  {type:'image',src:'media/carousel-noa-blush-sm.jpg',title:'NOA: blush carousel',note:'Four slides of bold one-liners over close-up product shots.',full:'media/carousel-noa-blush.jpg'},
+  {type:'image',src:'media/carousel-ss-post-construction-sm.jpg',title:'SmartSpace: post-construction cleanup',note:'Four-slide service explainer, from build finish to move-in.',full:'media/carousel-ss-post-construction.jpg'},
+  {type:'image',src:'media/carousel-pick-one-sm.jpg',title:'Pick one and follow it to the end',note:'Swipe-through game linking drinks to lip gloss shades.',full:'media/carousel-pick-one.jpg'}
+ ]},
+ {id:'video',t:'Video editing',c:'pink',seed:3,d:'Reels and short-form edits, cut for sound-off viewing and strong first seconds.',drive:[{l:'Video edits',u:'https://drive.google.com/drive/folders/1wP9NTKdxP9I0RJswH1biPpDaGr-FO0un'}],items:[
+  {type:'video',src:'media/dcc-toronto-venue.mp4',poster:'media/dcc-toronto-venue.jpg',title:'Drone Cleaning Company: Rogers Centre',note:'Job-site Reel cleaning the stadium exterior beside the CN Tower.'},
+  {type:'video',src:'media/dcc-porsche.mp4',poster:'media/dcc-porsche.jpg',title:'Drone Cleaning Company: dealership exterior',note:'Job-site Reel ending on a booking card.'},
+  {type:'video',src:'media/beanzaar-reel.mp4',poster:'media/beanzaar-reel.jpg',title:'BeanZaar café',note:'Café Reel for my @ashdraftss._ Instagram page.'},
+  {type:'video',src:'media/dcc-samsung-taylor.mp4',poster:'media/dcc-samsung-taylor.jpg',title:'Drone Cleaning Company: Samsung Taylor',note:'Project-in-focus Reel on exterior cleaning for a critical facility.'},
+  {type:'video',src:'media/dcc-delta-kingston.mp4',poster:'media/dcc-delta-kingston.jpg',title:'Drone Cleaning Company: Delta Hotels Kingston',note:'Hotel project Reel with burned-in captions.'},
+  {type:'video',src:'media/kcal-reel.mp4',poster:'media/kcal-reel.jpg',title:'KCAL restaurant',note:'Restaurant Reel for my @ashdraftss._ Instagram page.'},
+  {type:'video',src:'media/dcc-3-mistakes.mp4',poster:'media/dcc-3-mistakes.jpg',title:'Drone Cleaning Company: 3 maintenance mistakes',note:'Text-led 4:5 edit made for LinkedIn.'},
+  {type:'video',src:'media/dcc-access-equipment.mp4',poster:'media/dcc-access-equipment.jpg',title:'Drone Cleaning Company: why traditional access is not always ideal',note:'Educational edit with on-screen explainers.'},
+  {type:'video',src:'media/dcc-facade.mp4',poster:'media/dcc-facade.jpg',title:'Drone Cleaning Company: façade clean',note:'Reel of a drone washing a stained building wall.'},
+  {type:'video',src:'media/dcc-behind-the-scenes.mp4',poster:'media/dcc-behind-the-scenes.jpg',title:'Drone Cleaning Company: behind the scenes',note:'Landscape brand video of drone setup and flight.'}
+ ]},
+ {id:'motion',t:'Animation',c:'orange',seed:2,d:'Animated Reels, explainers and motion graphics.',drive:[{l:'Animated Reels',u:'https://drive.google.com/drive/folders/1iccIKDqnZq36Hy22cOr6fsZYg7gl3pW3'}],items:[
+  {type:'video',src:'media/ss-whole-building.mp4',poster:'media/ss-whole-building.jpg',title:'SmartSpace: your whole building, one team',note:'3D building animation that walks through every service.'},
+  {type:'video',src:'media/ss-one-call.mp4',poster:'media/ss-one-call.jpg',title:'SmartSpace: one call for your whole building',note:'Animated explainer, from vendor chaos to one team.'},
+  {type:'video',src:'media/ss-ai-security.mp4',poster:'media/ss-ai-security.jpg',title:'SmartSpace: AI security monitoring',note:'Explainer on AI threat detection with a human operator.'},
+  {type:'video',src:'media/ss-hvac.mp4',poster:'media/ss-hvac.jpg',title:'SmartSpace: heating, cooling, fresh air',note:'Motion explainer on servicing building systems.'},
+  {type:'video',src:'media/new-year-resolution.mp4',poster:'media/new-year-resolution.jpg',title:'Your New Year\'s resolution has an expiry date',note:'Animated data story on why resolutions fade.'},
+  {type:'video',src:'ash-brand-intro.mp4',poster:'ash-brand-intro-thumb.jpg',title:'ash. brand intro',note:'Kinetic type and shape animation in the Chromatic Future palette.'}
+ ]},
+ {id:'branding',t:'Branding & logos',c:'lime',seed:29,d:'Logos and brand identities: marks, colours and the look that ties a brand together.',drive:[{l:'Branding',u:'https://drive.google.com/drive/folders/1HbtkhkzHSXHGieTcu1oDyYMwwOYVyGl6'},{l:'Logos',u:'https://drive.google.com/drive/folders/1rBnF24EMbg4SVjElOYVBT-W4iZIHICFO'}],items:[
+  {type:'image',src:'media/smashd-poster.jpg',title:'Smash\'d: burger brand poster',note:'Character-led identity for a smash burger brand.'},
+  {type:'image',src:'media/smashd-menu.jpg',title:'Smash\'d: menu',note:'Menu design in the brand colours.'},
+  {type:'image',src:'media/smashd-cups.jpg',title:'Smash\'d: cups',note:'Packaging mock-up.'},
+  {type:'image',src:'media/bonbon-brand-board.jpg',title:'Bonbon: brand board',note:'Hair-treat brand identity in candy pinks.'},
+  {type:'image',src:'media/glowwell-brand-board.jpg',title:'Glowwell: brand board',note:'Wellness brand identity built on a single sunny yellow.'},
+  {type:'image',src:'media/piri-piri-logo.jpg',title:'Piri Piri: logo and packaging',note:'Logo and matchbox-style packaging.'},
+  {type:'image',src:'media/skin-fairy-logo.jpg',title:'Skin Fairy Collective: logo and branding',note:'Logo with an editorial brand moodboard.'},
+  {type:'image',src:'media/paloma-logo.jpg',title:'Paloma Mediterranean Retreat: logo',note:'Logo for a retreat brand.'}
+ ]},
+ {id:'web',t:'Website design',c:'blue',seed:5,d:'Websites I have worked on. Open a screenshot to scroll the full page, or visit the live site.',drive:[],items:[
+  {type:'site',img:'media/site-dcc.jpg',full:'media/site-dcc-full.jpg',url:'https://www.dronecleaningcompany.io',title:'Drone Cleaning Company',note:'dronecleaningcompany.io'},
+  {type:'site',img:'media/site-smartspace.jpg',full:'media/site-smartspace-full.jpg',url:'https://www.smartspacefm.ca',title:'SmartSpace',note:'smartspacefm.ca'}
+ ]},
+ {id:'pages',t:'Pages I manage',c:'pink',seed:19,d:'Instagram pages I handle, from content planning and design to posting.',drive:[],items:[
+  {type:'image',src:'media/page-dronecleaning.jpg',title:'@dronecleaningcompany',note:'Drone Cleaning Company: project Reels, case studies and educational posts.',url:'https://www.instagram.com/dronecleaningcompany/'},
+  {type:'image',src:'media/page-smartspace.jpg',title:'@smartspacefm.ca',note:'SmartSpace: facility management explainers, carousels and animations.',url:'https://www.instagram.com/smartspacefm.ca/'},
+  {type:'image',src:'media/page-fundamentals.jpg',title:'@fundamentals_pk',note:'Fundamentals: skincare brand, with product Reels, creator content and seasonal campaigns.',url:'https://www.instagram.com/fundamentals_pk/'},
+  {type:'image',src:'media/page-pinkbeauty.jpg',title:'@pinkbeauty.pk',note:'Pink Beauty: skincare brand, with a founder series, event coverage and sale campaigns.',url:'https://www.instagram.com/pinkbeauty.pk/'},
+  {type:'image',src:'media/page-lyras.jpg',title:'@lyras.official',note:'Lyrás: watch and jewellery brand, with product Reels, packaging and styled posts.',url:'https://www.instagram.com/lyras.official/'},
+  {type:'image',src:'media/page-nailsatthedoor.jpg',title:'@nailsatthedoor',note:'Nails at the Door: press-on nail brand, with styled product flat lays.',url:'https://www.instagram.com/nailsatthedoor/'},
+  {type:'image',src:'media/page-prosonwheels.jpg',title:'@prosonwheelsrs',note:'Pros on Wheels: tennis coaching Reels and camp highlights.',url:'https://www.instagram.com/prosonwheelsrs/'},
+  {type:'image',src:'media/page-ashdraftss.jpg',title:'@ashdraftss._',note:'My own page: lifestyle, product and café content.',url:'https://www.instagram.com/ashdraftss._/'}
+ ]}
+];
+/* seeded art for each project */
+function rnd(s){return()=>(s=s*16807%2147483647)/2147483647}
+const SH=['circle','tri','sq','star','plus','ring'];
+function art(p,big){
+  p={...p,bg:p.bg||p.c,title:p.title||p.t};
+  const r=rnd(p.seed*9973+1),bg=P[p.bg],cols=Object.keys(P).filter(k=>k!==p.bg&&k!=='ivory'&&!(p.bg==='ink'&&k==='ink'));
+  let out='';
+  for(let i=0;i<6;i++){
+    const t=SH[Math.floor(r()*SH.length)],x=60+r()*280,y=50+r()*200,s=(i<2?70:30)+r()*50,c=P[cols[Math.floor(r()*cols.length)]],rot=Math.round(r()*90-45);
+    const dx=Math.round(r()*40-20)+'px',dy=Math.round(r()*30-15)+'px',rr=Math.round(r()*40-20)+'deg';
+    let sh='';
+    if(t==='circle')sh=`<circle r="${s/2}" fill="${c}"/>`;
+    if(t==='ring')sh=`<circle r="${s/2}" fill="none" stroke="${c}" stroke-width="${s/6}"/>`;
+    if(t==='tri')sh=`<path d="M0 ${-s/2} ${s/2} ${s/2} ${-s/2} ${s/2}Z" fill="${c}"/>`;
+    if(t==='sq')sh=`<rect x="${-s/2}" y="${-s/2}" width="${s}" height="${s}" fill="${c}"/>`;
+    if(t==='plus')sh=`<path d="M0 ${-s/2}V${s/2}M${-s/2} 0H${s/2}" stroke="${c}" stroke-width="${s/5}"/>`;
+    if(t==='star'){let d='';for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,R=k%2?s/5:s/2;d+=(k?'L':'M')+(Math.cos(a)*R).toFixed(1)+' '+(Math.sin(a)*R).toFixed(1)}sh=`<path d="${d}Z" fill="${c}"/>`}
+    out+=`<g style="--dx:${dx};--dy:${dy};--r:${rr};transform-box:fill-box;transform-origin:center"><g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot})">${sh}</g></g>`;
+  }
+  const ink=['ink','violet'].includes(p.bg)?P.ivory:P.ink;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="400" height="300" fill="${bg}"/>${out}<text x="20" y="282" font-family="Archivo" font-weight="800" font-size="${big?30:24}" fill="${ink}" letter-spacing="-1">${esc(p.title)}</text></svg>`;
+}
+
+/* kinetic headline */
+const letters=[];
+document.querySelectorAll('[data-k]').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="c" aria-hidden="true">${c===' '?'&nbsp;':esc(c)}</span>`).join('');letters.push(...w.querySelectorAll('.c'))});
+if(!reduce){
+  addEventListener('pointermove',e=>{for(const l of letters){const b=l.getBoundingClientRect(),d=Math.hypot(e.clientX-(b.left+b.width/2),e.clientY-(b.top+b.height/2)),k=Math.max(0,1-d/260);l.style.fontVariationSettings=`"wdth" ${(100+k*25).toFixed(0)},"wght" ${(800+k*100).toFixed(0)}`}},{passive:true});
+}
+
+/* marquee: speed follows scroll */
+const words=['Social media posts','Carousels','Video editing','Animation','Branding','Websites'];
+const line=words.map((w,i)=>`<span>${w}</span><span><i>${['✦','●','▲','■','+','✦'][i]}</i></span>`).join('');
+$('track').innerHTML=line+line;
+let mx=0,vel=0,lastY=scrollY;
+function marq(){const v=scrollY-lastY;lastY=scrollY;vel=vel*.9+v*.1;mx-=1+Math.abs(vel)*.6;const w=$('track').scrollWidth/2;if(-mx>w)mx+=w;$('track').style.transform=`translateX(${mx}px)`;requestAnimationFrame(marq)}
+if(!reduce)requestAnimationFrame(marq);
+
+/* work: category tiles, category view, lightbox */
+const view=$('view');let cat='all';
+$('tabs').innerHTML=[{id:'all',t:'All'},...CATS].map(c=>`<button class="chip" data-cat="${c.id}" aria-pressed="false">${esc(c.t)}</button>`).join('');
+function show(id,scroll){
+  cat=CATS.some(c=>c.id===id)?id:'all';
+  $('tabs').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
+  if(cat==='all'){
+    view.innerHTML=`<div class="grid">${CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="animation-delay:${i*50}ms" aria-label="${esc(c.t)}: see samples"><div class="art">${art(c)}</div><div class="meta"><div class="row"><span class="tag">${c.items.length?c.items.length+(c.id==='web'?' website':c.id==='pages'?' page':' sample')+(c.items.length>1?'s':''):c.drive.length?'On Google Drive':'Samples being added'}</span><span>View →</span></div><h3>${esc(c.t)}</h3><p style="margin:0">${esc(c.d)}</p></div></button>`).join('')}</div>`;
+  }else{
+    const c=CATS.find(x=>x.id===cat),dk=c.c==='violet';
+    view.innerHTML=`<div class="ctop" style="background:var(--${c.c});color:${dk?P.ivory:P.ink}"><div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>${c.drive.length?`<div class="cta">${c.drive.map(d=>`<a class="btn" href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.l)} on Google Drive ↗</a>`).join('')}</div>`:''}</div>`+
+      (c.items.length?`${cols(c.wide,c.items.map((m,i)=>`<figure>${m.type==='site'?`<button data-i="${i}" aria-label="See the full ${esc(m.title)} page"><img src="${esc(m.img)}" alt="${esc(m.title)} website" loading="lazy"></button><figcaption><b>${esc(m.title)}</b><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.note)} ↗</a></figcaption>`:m.type==='link'?`<a class="site" href="${esc(m.url)}" target="_blank" rel="noopener"><span>${esc(m.title)}</span><b>Visit website ↗</b></a>`:m.type==='video'?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls muted loop playsinline preload="metadata" aria-label="${esc(m.title)}"></video>`:`<button data-i="${i}" aria-label="Enlarge ${esc(m.title)}"><img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"></button>`}${m.title&&m.type!=='site'?`<figcaption><b>${esc(m.title)}</b>${esc(m.note||'')}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">View on Instagram ↗</a>`:''}</figcaption>`:''}</figure>`))}`
+      :`<div class="empty"><h3>${c.drive.length?'Full files are on Google Drive':'Samples are being added'}</h3><p style="margin:8px auto 16px">${c.drive.length?'Open the folder above to see every piece.':'This section will show '+esc(c.t.toLowerCase())+' work soon.'}</p><button class="chip" data-cat="all">See all categories</button></div>`);
+  }
+  if(scroll)$('work').scrollIntoView({behavior:reduce?'auto':'smooth'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b||!b.closest('#work'))return;const id=b.dataset.cat;if(id==='all'){history.replaceState(null,'','#work');show('all',false)}else location.hash=id});
+function route(){const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))show(h,true);else if(cat!=='all'&&h==='work')show('all',false)}
+function ncol(){const w=view.clientWidth;return w>=860?3:w>=560?2:1}
+let lastN=0;
+function cols(wide,figs){const n=wide?1:ncol();lastN=n;const C=[...Array(n)].map(()=>[]);figs.forEach((x,i)=>C[i%n].push(x));return `<div class="media">${C.map(c=>`<div class="col">${c.join('')}</div>`).join('')}</div>`}
+addEventListener('resize',()=>{if(cat!=='all'&&!CATS.find(x=>x.id===cat).wide&&ncol()!==lastN)show(cat,false)});
+addEventListener('hashchange',route);
+show(location.hash.slice(1),CATS.some(c=>c.id===location.hash.slice(1)));
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+  view.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+  view.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+}
+const dlg=$('dlg');let opener=null;
+view.addEventListener('click',e=>{const b=e.target.closest('.media button');if(!b)return;const m=CATS.find(x=>x.id===cat).items[+b.dataset.i];
+  $('dBody').innerHTML=`<div class="lb"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b id="dTitle">${esc(m.title||'')}</b><button class="chip" id="dClose">Close</button></div>${m.type==='site'?`<a class="btn lime" href="${esc(m.url)}" target="_blank" rel="noopener" style="justify-self:start">Visit ${esc(m.note)} ↗</a><div class="tall"><img src="${esc(m.full)}" alt="Full page of the ${esc(m.title)} website"></div>`:`<img src="${esc(m.full||m.src)}" alt="${esc(m.title||'')}">`}${m.note&&m.type!=='site'?`<p style="margin:0">${esc(m.note)}</p>`:''}</div>`;
+  $('dClose').onclick=()=>dlg.close();opener=b;dlg.showModal();$('dClose').focus()});
+dlg.addEventListener('close',()=>{opener&&opener.focus()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* form options */
+$('f-svc').innerHTML=CATS.map((c,i)=>`<label><input type="checkbox" name="services" value="${esc(c.t)}" id="svc-${i}"><span>${esc(c.t)}</span></label>`).join('');
+
+/* lead form: validation, saved draft, honest hand-off */
+const form=$('lead'),EMAIL='ashdigital86@gmail.com';
+function data(){return{name:$('f-name').value.trim(),email:$('f-email').value.trim(),company:$('f-co').value.trim(),services:[...form.querySelectorAll('[name=services]:checked')].map(x=>x.value),budget:$('f-budget').value,timeline:$('f-time').value,message:$('f-msg').value.trim()}}
+function save(){try{localStorage.setItem('ash-lead',JSON.stringify(data()))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('ash-lead')||'null');if(d){$('f-name').value=d.name||'';$('f-email').value=d.email||'';$('f-co').value=d.company||'';$('f-budget').value=d.budget||'';$('f-time').value=d.timeline||'';$('f-msg').value=d.message||'';(d.services||[]).forEach(v=>{const x=form.querySelector(`[name=services][value="${v}"]`);if(x)x.checked=true})}}catch(e){}
+form.addEventListener('input',save);
+function setErr(id,f,msg){const el=$(f);el.setAttribute('aria-invalid',!!msg);el.setAttribute('aria-describedby','e-'+id);$('e-'+id).textContent=msg||'';return !msg}
+form.addEventListener('submit',e=>{
+  e.preventDefault();const d=data();
+  const ok=[setErr('name','f-name',d.name?'':'Please add your name.'),setErr('email','f-email',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)?'':'Please add a valid email address.'),setErr('msg','f-msg',d.message.length>=10?'':'A sentence or two about the project helps.'),setErr('ok','f-ok',$('f-ok').checked?'':'Please tick to confirm.')];
+  $('e-svc').textContent=d.services.length?'':'Pick at least one type of work.';
+  if(!ok.every(Boolean)||!d.services.length){const f=form.querySelector('[aria-invalid=true]')||form.querySelector('#svc-0');f.focus();return}
+  const txt=`New message from portfolio\n\nName: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company||'—'}\nWork: ${d.services.join(', ')}\nRole type: ${d.budget||'—'}\nTimeline: ${d.timeline||'—'}\n\n${d.message}`;
+  $('formBox').innerHTML=`<div class="done" tabindex="-1" id="done"><h3 style="font-size:32px">Your message is ready.</h3><p style="margin-top:10px">Send it by email to ${EMAIL} and you'll get a reply within two working days.</p><pre>${esc(txt)}</pre><div class="cta"><a class="btn" href="mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio message from '+d.name)}&body=${encodeURIComponent(txt)}">Open in email app</a><button class="btn ghost" id="copyLead">Copy message</button></div><p id="cl" aria-live="polite" style="margin-top:10px"></p></div>`;
+  $('done').focus();
+  $('copyLead').onclick=()=>navigator.clipboard.writeText(txt).then(()=>$('cl').textContent='Copied. Paste it into an email.',()=>$('cl').textContent='Copy was blocked. Select the text above instead.');
+});
+$('copyMail').onclick=()=>navigator.clipboard.writeText(EMAIL).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Select the address to copy');
+
+/* mobile menu */
+$('menuBtn').onclick=()=>{const o=$('nav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
+$('nav').addEventListener('click',e=>{if(e.target.tagName==='A'){$('nav').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}});
+
+/* 3D hero sculpture */
+const stage=$('stage');
+function fallback(){$('fallback').hidden=false;$('remix').hidden=true;$('spin').hidden=true;stage.querySelector('.hint').hidden=true}
+try{
+  if(!window.THREE)throw 0;
+  const T=THREE,cvs=document.createElement('canvas');cvs.setAttribute('aria-hidden','true');stage.prepend(cvs);
+  const R=new T.WebGLRenderer({canvas:cvs,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+  R.outputEncoding=T.sRGBEncoding;
+  const S=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9.5);
+  S.add(new T.HemisphereLight(0xF8F5ED,0x223a7a,1.1));const dl=new T.DirectionalLight(0xffffff,1.3);dl.position.set(3,5,6);S.add(dl);const rl=new T.DirectionalLight(0xFF6B9D,.5);rl.position.set(-5,-2,-3);S.add(rl);
+  const G=new T.Group();S.add(G);
+  const mat=c=>new T.MeshPhysicalMaterial({color:c,roughness:.32,metalness:.05,clearcoat:.8,clearcoatRoughness:.25});
+  const star=new T.Shape();for(let k=0;k<10;k++){const a=k*Math.PI/5+Math.PI/2,r=k%2?.38:1;k?star.lineTo(Math.cos(a)*r,Math.sin(a)*r):star.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+  const parts=[
+    [new T.TorusKnotGeometry(1.05,.34,220,32,2,3),P.violet,[0,0,0],1],
+    [new T.TorusGeometry(2.05,.09,24,160),P.pink,[0,0,0],1],
+    [new T.SphereGeometry(.5,48,48),P.lime,[1.75,1.05,.6],1],
+    [new T.ExtrudeGeometry(star,{depth:.28,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3}),P.lime,[-1.7,1.25,.4],.75],
+    [new T.ConeGeometry(.5,.95,48),P.orange,[-1.55,-1.25,.8],1],
+    [new T.BoxGeometry(.62,.62,.62),P.ivory,[1.6,-1.35,.2],1],
+    [new T.CylinderGeometry(.16,.16,1.3,32),P.ink,[.2,1.95,-.5],1]
+  ];
+  const meshes=parts.map(([g,c,p,s],i)=>{const m=new T.Mesh(g,mat(c));m.position.set(...p);m.scale.setScalar(s);m.userData={p,ph:i*1.3};if(i===1)m.rotation.set(1.15,.35,0);G.add(m);return m});
+  let rx=.2,ry=-.4,vx=0,vy=.004,drag=null,auto=!reduce,px=0,py=0,run=true;
+  if(reduce){$('spin').setAttribute('aria-pressed','false')}
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.9?12.5:9.5;cam.updateProjectionMatrix();draw(0)}
+  function draw(ts){
+    if(!drag){if(auto)vy+=(0.004-vy)*.02;rx+=vx;ry+=vy;vx*=.95;if(!auto)vy*=.95}
+    G.rotation.x=rx+py*.15;G.rotation.y=ry+px*.25;
+    if(!reduce)meshes.forEach((m,i)=>{if(i>1){m.position.y=m.userData.p[1]+Math.sin(ts/900+m.userData.ph)*.12;m.rotation.x+=.006;m.rotation.y+=.008}});
+    R.render(S,cam);
+  }
+  function tick(ts){if(run)draw(ts||0);requestAnimationFrame(tick)}
+  stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY};stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();px=(e.clientX-b.left)/b.width-.5;py=(e.clientY-b.top)/b.height-.5;if(!drag)return;vy=(e.clientX-drag.x)*.006;vx=(e.clientY-drag.y)*.006;ry+=vy;rx+=vx;drag={x:e.clientX,y:e.clientY};if(reduce)draw(0)});
+  stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+  stage.tabIndex=0;stage.addEventListener('keydown',e=>{const m={ArrowLeft:[0,-.2],ArrowRight:[0,.2],ArrowUp:[-.2,0],ArrowDown:[.2,0]}[e.key];if(m){e.preventDefault();rx+=m[0];ry+=m[1];draw(0)}});
+  const pal=[P.violet,P.pink,P.lime,P.orange,P.ivory,P.blue==='x'?0:P.ink];let shift=0;
+  $('remix').onclick=()=>{shift++;const set=[P.violet,P.pink,P.lime,P.orange,P.ink,P.ivory];meshes.forEach((m,i)=>m.material.color.set(set[(i+shift)%set.length]));draw(0)};
+  $('spin').onclick=()=>{auto=!auto;$('spin').setAttribute('aria-pressed',auto)};
+  const roS=new ResizeObserver(size);roS.observe(stage);
+  const ioS=new IntersectionObserver(es=>{run=es[0].isIntersecting});ioS.observe(stage);
+  size();requestAnimationFrame(tick);
+}catch(e){fallback()}
+}
+</script>
+</body>
+</html>
