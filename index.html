@@ -1,10 +1,12 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ash. Chromatic Future</title>
-<meta name="claude:search" content="A colourful portfolio website for Asmita Akram, a social media marketer and designer, led by electric blue on black. Visitors spin a 3D abstract sculpture, browse work by category such as social media posts, carousels, video editing, animation, branding and websites, and send a hiring message. It resembles a bold creative portfolio with kinetic type and colour-blocked sections.">
+<link rel="artifact-thumbnail" href="thumb2.jpg">
+<meta name="claude:search" content="A colourful portfolio website for Asmita Akram, a social media marketer, designer and shoot creative, led by electric blue on black. Visitors spin a 3D abstract sculpture, swipe a strip of fashion and jewellery shoot photos, browse work by category such as shoots, social media posts, carousels, video editing, animation, branding and websites, and send a hiring message. It resembles a bold creative portfolio with kinetic type, motion effects and colour-blocked sections.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,7 +45,7 @@ header{position:sticky;top:0;z-index:50;background:var(--blue);border-bottom:2px
 .nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 .nav a{padding:10px 14px;text-decoration:none;font-weight:500;border-radius:999px}
 .nav a:hover{background:var(--ink);color:var(--ivory)}
-.menu{display:none;margin-left:auto;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:transparent;font:600 15px var(--text)}
+.menu{display:none;margin-left:auto;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:600 15px var(--text)}
 /* hero */
 .hero{background:var(--blue);padding-top:clamp(32px,5vw,72px);padding-bottom:0;overflow:hidden}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;max-width:1240px;margin:0 auto}
@@ -159,6 +161,7 @@ footer nav a:hover{color:var(--lime)}
 .fine{font-size:13px;opacity:.75;margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.hgrid,.about,.cgrid,.fgrid{grid-template-columns:1fr}.dl{grid-template-columns:1fr}.dl .art{border-right:0;border-bottom:2px solid var(--ink);min-height:240px}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--blue);border-bottom:2px solid var(--ink);padding:12px 16px;flex-direction:column}.nav.open{display:flex}.menu{display:inline-flex;align-items:center}.bar .btn{display:none}.stage{height:360px}.port{aspect-ratio:16/10}}
+@media(max-width:760px){.ctop{grid-template-columns:1fr}.ctop .btn{white-space:normal;min-height:48px;height:auto;padding-block:10px}}
 @media(max-width:600px){.two{grid-template-columns:1fr}.search{width:100%}.blocks div svg{width:26px}}
 /* black grounds in place of ivory and white surfaces */
 body,.work,.svchead,#about{background:var(--ink);color:var(--ivory)}
@@ -180,17 +183,67 @@ form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
 .lead .err{color:var(--pink)}
 .lead [aria-invalid=true]{border-color:var(--pink)}
 .dl .art{border-color:#3a3a3a}
+/* shoots strip */
+.shoots{background:var(--pink);color:var(--ink);border-block:2px solid var(--ink);overflow:hidden}
+.shoots .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.shoots .head p{margin:12px 0 0;font-size:18px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--ivory);color:var(--ink);font:700 20px var(--text);cursor:pointer;transition:transform .2s,background .2s}
+.arrows button:hover{background:var(--ink);color:var(--lime);transform:scale(1.08)}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none;cursor:grab;perspective:1000px}
+.reel::-webkit-scrollbar{display:none}
+.reel.drag{cursor:grabbing;scroll-snap-type:none}
+.reel button{all:unset;flex:none;scroll-snap-align:start;width:clamp(230px,26vw,360px);aspect-ratio:2/3;border:2px solid var(--ink);border-radius:22px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.reel button.wide{width:clamp(300px,48vw,660px)}
+.reel button:hover{box-shadow:12px 12px 0 var(--ink)}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.reel button:hover img{transform:scale(1.07)}
+.reel button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.reel span{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:var(--ivory);color:var(--ink);border:2px solid var(--ink);font:600 13px var(--text)}
+.reel button:nth-child(4n+1) span{background:var(--lime)}.reel button:nth-child(4n+2) span{background:var(--blue)}.reel button:nth-child(4n+3) span{background:var(--orange)}
+.lb .top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.lb .nav2{display:flex;gap:8px}
+/* video carousel */
+.vcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px;background:#0d1b3a}
+.vcar div{flex:none;width:min(260px,70%);scroll-snap-align:start;position:relative}
+.vcar video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#000}
+.vcar span{position:absolute;left:8px;top:8px;background:#ff7300;color:#fff;font:700 12px var(--text);padding:3px 8px;border-radius:999px}
+/* effects */
+.prog{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),var(--pink),var(--violet),var(--orange));z-index:70;pointer-events:none}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--lime);border-radius:50%;pointer-events:none;z-index:80;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s;display:none}
+.cur.on{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(212,255,63,.18);border-color:var(--pink)}
+@media(pointer:fine){.cur{display:block}}
+.kin .c.in{animation:drop .7s cubic-bezier(.2,.9,.2,1.2) both}
+@keyframes drop{from{transform:translateY(-.6em) rotate(-8deg);opacity:0}}
+.kin .hi{animation:hue 6s steps(1) infinite}
+@keyframes hue{0%{background:var(--ink);color:var(--lime)}25%{background:var(--ink);color:var(--pink)}50%{background:var(--ink);color:var(--ivory)}75%{background:var(--ink);color:var(--orange)}}
+.blocks svg,.blocks div>span{transition:transform .5s cubic-bezier(.2,.8,.2,1.4)}
+.blocks div{cursor:pointer;transition:filter .2s}
+.blocks div:hover svg{transform:rotate(180deg) scale(1.25)}
+.blocks div:nth-child(odd) svg{animation:bob 3.2s ease-in-out infinite}
+.blocks div:nth-child(even) svg{animation:bob 3.2s ease-in-out -1.6s infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.rev{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.rev.wait{transform:translateY(40px)}
+.media figure{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.media figure:hover{transform:translateY(-5px) rotate(-.4deg);border-color:var(--lime)}
+.media figure img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.media figure:hover button img{transform:scale(1.04)}
+.media figure{overflow:hidden}
+.btn{will-change:transform}
+.pop{position:fixed;pointer-events:none;z-index:90;width:14px;height:14px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="prog" id="prog" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
 <header>
   <div class="bar">
     <a class="logo" href="#top" aria-label="ash. home">ash.</a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#reel-band">Shoots</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn lime" href="#contact">Hire me</a>
   </div>
@@ -222,9 +275,17 @@ form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
 
 <div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
 
+<section class="band shoots" id="reel-band" aria-labelledby="reelTitle">
+  <div class="wrap">
+    <div class="head rev"><div><h2 id="reelTitle">Lit, styled, shot.</h2><p>A fashion editorial and a jewellery campaign. Drag or swipe, tap a frame to see it full size.</p></div>
+      <div class="arrows"><button id="prev" aria-label="Previous photos">←</button><button id="next" aria-label="Next photos">→</button></div></div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Shoot photos, scroll sideways"></div>
+  </div>
+</section>
+
 <section class="band work" id="work" aria-labelledby="workTitle">
   <div class="wrap">
-    <div class="head"><h2 id="workTitle">My work</h2><p style="margin:0">Pick a category to see the samples.</p></div>
+    <div class="head rev"><h2 id="workTitle">My work</h2><p style="margin:0">Pick a category to see the samples.</p></div>
     <div class="tabs" id="tabs" role="group" aria-label="Work categories"></div>
     <div id="view" aria-live="polite"></div>
   </div>
@@ -239,7 +300,8 @@ form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
       <p>Around that content I build what a brand needs to grow: carousels, short-form video, animation, branding, logos and websites.</p>
       <div class="facts">
         <div><b>Design</b>Social posts, carousels, branding and logos</div>
-        <div><b>Video &amp; motion</b>Reels, short-form editing, animated posts</div>
+        <div><b>Shoots &amp; video</b>Fashion and product shoots, Reels, short-form editing</div>
+        <div><b>Motion</b>Animated Reels, explainers and motion graphics</div>
         <div><b>Web &amp; marketing</b>Website design, content planning, page management</div>
       </div>
     </div>
@@ -283,7 +345,7 @@ form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
   <div class="wrap">
     <div class="fgrid">
       <a class="logo" href="#top">ash.</a>
-      <nav aria-label="Footer"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="mailto:ashdigital86@gmail.com">ashdigital86@gmail.com</a><a href="https://www.instagram.com/ashdraftss._/" target="_blank" rel="noopener">Instagram ↗</a></nav>
+      <nav aria-label="Footer"><a href="#reel-band">Shoots</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="mailto:ashdigital86@gmail.com">ashdigital86@gmail.com</a><a href="https://www.instagram.com/ashdraftss._/" target="_blank" rel="noopener">Instagram ↗</a></nav>
       </div>
     <div class="fine"><span>© 2026 Asmita Akram. Social media marketing &amp; design.</span></div>
   </div>
@@ -302,7 +364,42 @@ const $=id=>document.getElementById(id);
 /* Portfolio data: each category holds its own samples. Add an item as
    {type:'image', src:'media/file.jpg', title:'', note:''} or {type:'video', src:'media/file.mp4', poster:'media/file-thumb.jpg', title:'', note:''}.
    drive: links to the full files, e.g. Google Drive folders. {type:'link', url, title, note} shows a live website. */
+const FASHION=[['m-kick','Low angle'],['m-closeup','Close-up'],['m-spotlight','Spotlight'],['m-duo','The pair'],['m-spot-wide','Spotlight, wide'],['m-seated','Seated'],['m-low-angle','Low angle'],['m-red-lining','Red lining'],['m-braids-jacket','Jacket off'],['m-spot-jacket','Spotlight, jacket'],['m-duo-overhead','From above'],['m-open-jacket','Jacket open'],['m-lean','Shadow lean'],['m-full','Full look'],['m-overhead','From above'],['m-look-up','Look up']];
+const JEWEL=[['j-chair-blue','The throne, blue'],['j-bolt','Bolt pendant'],['j-trio','Group campaign'],['j-cuban','Cuban link'],['j-layers','Layered chains'],['j-chair-red','The throne, pink'],['j-star','Star necklace'],['j-wrists','Wrist stack'],['j-bokeh','Chain detail']];
+const WRAP=['01-cover','02-flights','03-buildings','04-map','05-industries','06-zero-scaffolding','07-savings','08-project-of-the-year','09-projects','10-next-up-2027','11-thank-you'];
 const CATS=[
+ {id:'shoots',t:'Shoots',c:'violet',seed:11,d:'Fashion and product shoots: lighting, styling and direction for campaign-ready photos and films.',drive:[{l:'All shoot files',u:'https://drive.google.com/drive/folders/1zZlAB5maPgLAPN-1iU8Yt5J13A_ca0yq'}],items:[
+  ...FASHION.map(([f,n])=>({type:'image',src:'media/shoots/'+f+'.jpg',title:n,note:'Fashion editorial'})),
+  ...JEWEL.map(([f,n])=>({type:'image',src:'media/shoots/'+f+'.jpg',title:n,note:'Jewellery campaign'})),
+  {type:'link',url:'https://drive.google.com/drive/folders/1RqeDdEB1vcIl6X9zS6hYUAb8FtIeyFil',title:"Aphrodite's Reign and Dionysian Night product looks",cta:'Watch on Google Drive',bg:'pink'},
+  {type:'link',url:'https://drive.google.com/drive/folders/1Uj4qCaICCP1OTBpArAp8Pa4s1Y1_q3Il',title:'Jewellery campaign teaser',cta:'Watch on Google Drive',bg:'lime'},
+  {type:'link',url:'https://drive.google.com/drive/folders/17r6FmEdONR_nRIlzrmNsUoPfa18ABrEv',title:'Suffer-e-Coolie, a documentary with subtitles',cta:'Watch on Google Drive',bg:'orange'},
+  {type:'link',url:'https://drive.google.com/drive/folders/1BbY8RYqPJe7BPwzWfq2R-kfm8yCon9b4',title:'Full-resolution product photography',cta:'Open on Google Drive',bg:'blue'}
+ ]},
+ {id:'video',t:'Video editing',c:'pink',seed:3,d:'Reels and short-form edits, cut for sound-off viewing and strong first seconds.',drive:[{l:'Video edits',u:'https://drive.google.com/drive/folders/1wP9NTKdxP9I0RJswH1biPpDaGr-FO0un'}],items:[
+  {type:'video',src:'media/creator-talking-head.mp4',poster:'media/creator-talking-head.jpg',title:'Creator talking-head Reel',note:'Fast-cut Reel with kinetic captions, motion graphics and b-roll.'},
+  {type:'video',src:'media/dcc-toronto-venue.mp4',poster:'media/dcc-toronto-venue.jpg',title:'Drone Cleaning Company: Rogers Centre',note:'Job-site Reel cleaning the stadium exterior beside the CN Tower.'},
+  {type:'video',src:'media/dcc-porsche.mp4',poster:'media/dcc-porsche.jpg',title:'Drone Cleaning Company: dealership exterior',note:'Job-site Reel ending on a booking card.'},
+  {type:'video',src:'media/dcc-samsung-taylor.mp4',poster:'media/dcc-samsung-taylor.jpg',title:'Drone Cleaning Company: Samsung Taylor',note:'Project-in-focus Reel on exterior cleaning for a critical facility.'},
+  {type:'video',src:'media/dcc-delta-kingston.mp4',poster:'media/dcc-delta-kingston.jpg',title:'Drone Cleaning Company: Delta Hotels Kingston',note:'Hotel project Reel with burned-in captions.'},
+  {type:'video',src:'media/dcc-3-mistakes.mp4',poster:'media/dcc-3-mistakes.jpg',title:'Drone Cleaning Company: 3 maintenance mistakes',note:'Text-led 4:5 edit made for LinkedIn.'},
+  {type:'video',src:'media/dcc-access-equipment.mp4',poster:'media/dcc-access-equipment.jpg',title:'Drone Cleaning Company: why traditional access is not always ideal',note:'Educational edit with on-screen explainers.'},
+  {type:'video',src:'media/dcc-facade.mp4',poster:'media/dcc-facade.jpg',title:'Drone Cleaning Company: façade clean',note:'Reel of a drone washing a stained building wall.'},
+  {type:'video',src:'media/dcc-behind-the-scenes.mp4',poster:'media/dcc-behind-the-scenes.jpg',title:'Drone Cleaning Company: behind the scenes',note:'Landscape brand video of drone setup and flight.'}
+ ]},
+ {id:'motion',t:'Animation',c:'orange',seed:2,d:'Animated Reels, explainers and motion graphics.',drive:[{l:'Animated Reels',u:'https://drive.google.com/drive/folders/1iccIKDqnZq36Hy22cOr6fsZYg7gl3pW3'}],items:[
+  {type:'video',src:'media/krisp-ai-cap.mp4',poster:'media/krisp-ai-cap.jpg',title:'Krisp: every AI reply, priced',note:'Animated product reel on AI support costs, ending at a monthly cap you set.'},
+  {type:'video',src:'media/ss-same-camera.mp4',poster:'media/ss-same-camera.jpg',title:'SmartSpace: same camera, same night',note:'Split-screen animation: cameras that only record next to AI cameras that alert a guard.'},
+  {type:'video',src:'media/krisp-inbox.mp4',poster:'media/krisp-inbox.jpg',title:'Krisp: one inbox for every channel',note:'Product reel with voiceover: WhatsApp, Instagram and Messenger in one inbox with AI replies.'},
+  {type:'video',src:'media/ss-building-chat.mp4',poster:'media/ss-building-chat.jpg',title:'SmartSpace: POV, you manage a building',note:'Chat-style reel, from a flood of tenant messages to one reply that handles it all.'},
+  {type:'video',src:'media/ss-whole-building.mp4',poster:'media/ss-whole-building.jpg',title:'SmartSpace: your whole building, one team',note:'3D building animation that walks through every service.'},
+  {type:'video',src:'media/ss-night-watch.mp4',poster:'media/ss-night-watch.jpg',title:'SmartSpace: 11:42 PM',note:'Night CCTV-style reel: AI spots a person on existing cameras, an operator decides.'},
+  {type:'video',src:'media/ss-one-call.mp4',poster:'media/ss-one-call.jpg',title:'SmartSpace: one call for your whole building',note:'Animated explainer, from vendor chaos to one team.'},
+  {type:'video',src:'media/ss-ai-security.mp4',poster:'media/ss-ai-security.jpg',title:'SmartSpace: AI security monitoring',note:'Explainer on AI threat detection with a human operator.'},
+  {type:'video',src:'media/ss-hvac.mp4',poster:'media/ss-hvac.jpg',title:'SmartSpace: heating, cooling, fresh air',note:'Motion explainer on servicing building systems.'},
+  {type:'video',src:'media/new-year-resolution.mp4',poster:'media/new-year-resolution.jpg',title:'Your New Year\'s resolution has an expiry date',note:'Animated data story on why resolutions fade.'},
+  {type:'video',src:'ash-brand-intro.mp4',poster:'ash-brand-intro-thumb.jpg',title:'ash. brand intro',note:'Kinetic type and shape animation in the Chromatic Future palette.'}
+ ]},
  {id:'social',t:'Social media posts',c:'blue',seed:7,d:'Feed posts, stories and graphics designed for Instagram and other platforms.',drive:[{l:'Post designs',u:'https://drive.google.com/drive/folders/1QEgCwBXCOLQ6PGMIdxWdW46sza6RmBfD'}],items:[
   {type:'video',src:'media/dcc-case-study.mp4',poster:'media/dcc-case-study.jpg',title:'Drone Cleaning Company: case study post',note:'Animated results post for a hotel exterior project in Bolton, Ontario.'},
   {type:'image',src:'media/pinkbeauty-trap-me.jpg',title:'Pink Beauty: how to trap me',note:'Playful product post with a car boot full of serums.'},
@@ -322,33 +419,11 @@ const CATS=[
   {type:'image',src:'media/august-calendar.jpg',title:'August photo calendar',note:'Lifestyle post styled as a phone calendar.'}
  ]},
  {id:'carousels',t:'Carousels',c:'violet',seed:23,wide:1,d:'Multi-slide Instagram carousels that keep people swiping.',drive:[{l:'Carousels',u:'https://drive.google.com/drive/folders/1kHEfW2gshCWAjPcyLP17AXzAYGOYfMD1'}],items:[
+  {type:'vcar',title:'Drone Cleaning Company: 2026 Wrapped',note:'Eleven-slide animated video carousel recapping the year: flights, buildings, savings and the project of the year. Swipe through the slides.',slides:WRAP},
   {type:'image',src:'media/carousel-ss-one-number-sm.jpg',title:'SmartSpace: one number, the whole building',note:'Six-slide introduction to a one-stop facility management service.',full:'media/carousel-ss-one-number.jpg'},
   {type:'image',src:'media/carousel-noa-blush-sm.jpg',title:'NOA: blush carousel',note:'Four slides of bold one-liners over close-up product shots.',full:'media/carousel-noa-blush.jpg'},
   {type:'image',src:'media/carousel-ss-post-construction-sm.jpg',title:'SmartSpace: post-construction cleanup',note:'Four-slide service explainer, from build finish to move-in.',full:'media/carousel-ss-post-construction.jpg'},
   {type:'image',src:'media/carousel-pick-one-sm.jpg',title:'Pick one and follow it to the end',note:'Swipe-through game linking drinks to lip gloss shades.',full:'media/carousel-pick-one.jpg'}
- ]},
- {id:'video',t:'Video editing',c:'pink',seed:3,d:'Reels and short-form edits, cut for sound-off viewing and strong first seconds.',drive:[{l:'Video edits',u:'https://drive.google.com/drive/folders/1wP9NTKdxP9I0RJswH1biPpDaGr-FO0un'}],items:[
-  {type:'video',src:'media/dcc-toronto-venue.mp4',poster:'media/dcc-toronto-venue.jpg',title:'Drone Cleaning Company: Rogers Centre',note:'Job-site Reel cleaning the stadium exterior beside the CN Tower.'},
-  {type:'video',src:'media/dcc-porsche.mp4',poster:'media/dcc-porsche.jpg',title:'Drone Cleaning Company: dealership exterior',note:'Job-site Reel ending on a booking card.'},
-  {type:'video',src:'media/beanzaar-reel.mp4',poster:'media/beanzaar-reel.jpg',title:'BeanZaar café',note:'Café Reel for my @ashdraftss._ Instagram page.'},
-  {type:'video',src:'media/dcc-samsung-taylor.mp4',poster:'media/dcc-samsung-taylor.jpg',title:'Drone Cleaning Company: Samsung Taylor',note:'Project-in-focus Reel on exterior cleaning for a critical facility.'},
-  {type:'video',src:'media/dcc-delta-kingston.mp4',poster:'media/dcc-delta-kingston.jpg',title:'Drone Cleaning Company: Delta Hotels Kingston',note:'Hotel project Reel with burned-in captions.'},
-  {type:'video',src:'media/kcal-reel.mp4',poster:'media/kcal-reel.jpg',title:'KCAL restaurant',note:'Restaurant Reel for my @ashdraftss._ Instagram page.'},
-  {type:'video',src:'media/dcc-3-mistakes.mp4',poster:'media/dcc-3-mistakes.jpg',title:'Drone Cleaning Company: 3 maintenance mistakes',note:'Text-led 4:5 edit made for LinkedIn.'},
-  {type:'video',src:'media/dcc-access-equipment.mp4',poster:'media/dcc-access-equipment.jpg',title:'Drone Cleaning Company: why traditional access is not always ideal',note:'Educational edit with on-screen explainers.'},
-  {type:'video',src:'media/dcc-facade.mp4',poster:'media/dcc-facade.jpg',title:'Drone Cleaning Company: façade clean',note:'Reel of a drone washing a stained building wall.'},
-  {type:'video',src:'media/dcc-behind-the-scenes.mp4',poster:'media/dcc-behind-the-scenes.jpg',title:'Drone Cleaning Company: behind the scenes',note:'Landscape brand video of drone setup and flight.'}
- ]},
- {id:'motion',t:'Animation',c:'orange',seed:2,d:'Animated Reels, explainers and motion graphics.',drive:[{l:'Animated Reels',u:'https://drive.google.com/drive/folders/1iccIKDqnZq36Hy22cOr6fsZYg7gl3pW3'}],items:[
-  {type:'video',src:'media/krisp-inbox.mp4',poster:'media/krisp-inbox.jpg',title:'Krisp: one inbox for every channel',note:'Product reel with voiceover: WhatsApp, Instagram and Messenger in one inbox with AI replies.'},
-  {type:'video',src:'media/ss-building-chat.mp4',poster:'media/ss-building-chat.jpg',title:'SmartSpace: POV, you manage a building',note:'Chat-style reel, from a flood of tenant messages to one reply that handles it all.'},
-  {type:'video',src:'media/ss-whole-building.mp4',poster:'media/ss-whole-building.jpg',title:'SmartSpace: your whole building, one team',note:'3D building animation that walks through every service.'},
-  {type:'video',src:'media/ss-night-watch.mp4',poster:'media/ss-night-watch.jpg',title:'SmartSpace: 11:42 PM',note:'Night CCTV-style reel: AI spots a person on existing cameras, an operator decides.'},
-  {type:'video',src:'media/ss-one-call.mp4',poster:'media/ss-one-call.jpg',title:'SmartSpace: one call for your whole building',note:'Animated explainer, from vendor chaos to one team.'},
-  {type:'video',src:'media/ss-ai-security.mp4',poster:'media/ss-ai-security.jpg',title:'SmartSpace: AI security monitoring',note:'Explainer on AI threat detection with a human operator.'},
-  {type:'video',src:'media/ss-hvac.mp4',poster:'media/ss-hvac.jpg',title:'SmartSpace: heating, cooling, fresh air',note:'Motion explainer on servicing building systems.'},
-  {type:'video',src:'media/new-year-resolution.mp4',poster:'media/new-year-resolution.jpg',title:'Your New Year\'s resolution has an expiry date',note:'Animated data story on why resolutions fade.'},
-  {type:'video',src:'ash-brand-intro.mp4',poster:'ash-brand-intro-thumb.jpg',title:'ash. brand intro',note:'Kinetic type and shape animation in the Chromatic Future palette.'}
  ]},
  {id:'branding',t:'Branding & logos',c:'lime',seed:29,d:'Logos and brand identities: marks, colours and the look that ties a brand together.',drive:[{l:'Branding',u:'https://drive.google.com/drive/folders/1HbtkhkzHSXHGieTcu1oDyYMwwOYVyGl6'},{l:'Logos',u:'https://drive.google.com/drive/folders/1rBnF24EMbg4SVjElOYVBT-W4iZIHICFO'}],items:[
   {type:'image',src:'media/smashd-poster.jpg',title:'Smash\'d: burger brand poster',note:'Character-led identity for a smash burger brand.'},
@@ -362,6 +437,7 @@ const CATS=[
  ]},
  {id:'web',t:'Website design',c:'blue',seed:5,d:'Websites I have worked on. Open a screenshot to scroll the full page, or visit the live site.',drive:[],items:[
   {type:'site',img:'media/site-dcc.jpg',full:'media/site-dcc-full.jpg',url:'https://www.dronecleaningcompany.io',title:'Drone Cleaning Company',note:'dronecleaningcompany.io'},
+  {type:'site',img:'media/site-unscroll.jpg',full:'media/site-unscroll-full.jpg',url:'https://unscrollmarketing.vercel.app',title:'UNSCROLL Marketing',note:'unscrollmarketing.vercel.app'},
   {type:'site',img:'media/site-smartspace.jpg',full:'media/site-smartspace-full.jpg',url:'https://www.smartspacefm.ca',title:'SmartSpace',note:'smartspacefm.ca'}
  ]},
  {id:'pages',t:'Pages I manage',c:'pink',seed:19,d:'Instagram pages I handle, from content planning and design to posting.',drive:[],items:[
@@ -372,7 +448,8 @@ const CATS=[
   {type:'image',src:'media/page-lyras.jpg',title:'@lyras.official',note:'Lyrás: watch and jewellery brand, with product Reels, packaging and styled posts.',url:'https://www.instagram.com/lyras.official/'},
   {type:'image',src:'media/page-nailsatthedoor.jpg',title:'@nailsatthedoor',note:'Nails at the Door: press-on nail brand, with styled product flat lays.',url:'https://www.instagram.com/nailsatthedoor/'},
   {type:'image',src:'media/page-prosonwheels.jpg',title:'@prosonwheelsrs',note:'Pros on Wheels: tennis coaching Reels and camp highlights.',url:'https://www.instagram.com/prosonwheelsrs/'},
-  {type:'image',src:'media/page-ashdraftss.jpg',title:'@ashdraftss._',note:'My own page: lifestyle, product and café content.',url:'https://www.instagram.com/ashdraftss._/'}
+  {type:'image',src:'media/page-ashdraftss.jpg',title:'@ashdraftss._',note:'My own page: lifestyle, product and café content.',url:'https://www.instagram.com/ashdraftss._/'},
+  {type:'image',src:'media/page-krisp.jpg',title:'Krisp',note:'Krisp: live chat and AI support app, with product Reels, explainer carousels and pricing posts.'}
  ]}
 ];
 /* seeded art for each project */
@@ -406,8 +483,8 @@ if(!reduce){
 }
 
 /* marquee: speed follows scroll */
-const words=['Social media posts','Carousels','Video editing','Animation','Branding','Websites'];
-const line=words.map((w,i)=>`<span>${w}</span><span><i>${['✦','●','▲','■','+','✦'][i]}</i></span>`).join('');
+const words=['Shoots','Social media posts','Carousels','Video editing','Animation','Branding','Websites'];
+const line=words.map((w,i)=>`<span>${w}</span><span><i>${['✦','●','▲','■','+','✦','●'][i]}</i></span>`).join('');
 $('track').innerHTML=line+line;
 let mx=0,vel=0,lastY=scrollY;
 function marq(){const v=scrollY-lastY;lastY=scrollY;vel=vel*.9+v*.1;mx-=1+Math.abs(vel)*.6;const w=$('track').scrollWidth/2;if(-mx>w)mx+=w;$('track').style.transform=`translateX(${mx}px)`;requestAnimationFrame(marq)}
@@ -416,15 +493,16 @@ if(!reduce)requestAnimationFrame(marq);
 /* work: category tiles, category view, lightbox */
 const view=$('view');let cat='all';
 $('tabs').innerHTML=[{id:'all',t:'All'},...CATS].map(c=>`<button class="chip" data-cat="${c.id}" aria-pressed="false">${esc(c.t)}</button>`).join('');
+const cnt=c=>c.items.filter(m=>m.type!=='link').length;
 function show(id,scroll){
   cat=CATS.some(c=>c.id===id)?id:'all';
   $('tabs').querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));
   if(cat==='all'){
-    view.innerHTML=`<div class="grid">${CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="animation-delay:${i*50}ms" aria-label="${esc(c.t)}: see samples"><div class="art">${art(c)}</div><div class="meta"><div class="row"><span class="tag">${c.items.length?c.items.length+(c.id==='web'?' website':c.id==='pages'?' page':' sample')+(c.items.length>1?'s':''):c.drive.length?'On Google Drive':'Samples being added'}</span><span>View →</span></div><h3>${esc(c.t)}</h3><p style="margin:0">${esc(c.d)}</p></div></button>`).join('')}</div>`;
+    view.innerHTML=`<div class="grid">${CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="animation-delay:${i*50}ms" aria-label="${esc(c.t)}: see samples"><div class="art">${art(c)}</div><div class="meta"><div class="row"><span class="tag">${c.items.length?cnt(c)+(c.id==='web'?' website':c.id==='pages'?' page':c.id==='shoots'?' photo':' sample')+(cnt(c)>1?'s':''):c.drive.length?'On Google Drive':'Samples being added'}</span><span>View →</span></div><h3>${esc(c.t)}</h3><p style="margin:0">${esc(c.d)}</p></div></button>`).join('')}</div>`;
   }else{
     const c=CATS.find(x=>x.id===cat),dk=c.c==='violet';
     view.innerHTML=`<div class="ctop" style="background:var(--${c.c});color:${dk?P.ivory:P.ink}"><div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>${c.drive.length?`<div class="cta">${c.drive.map(d=>`<a class="btn" href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.l)} on Google Drive ↗</a>`).join('')}</div>`:''}</div>`+
-      (c.items.length?`${cols(c.wide,c.items.map((m,i)=>`<figure>${m.type==='site'?`<button data-i="${i}" aria-label="See the full ${esc(m.title)} page"><img src="${esc(m.img)}" alt="${esc(m.title)} website" loading="lazy"></button><figcaption><b>${esc(m.title)}</b><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.note)} ↗</a></figcaption>`:m.type==='link'?`<a class="site" href="${esc(m.url)}" target="_blank" rel="noopener"><span>${esc(m.title)}</span><b>Visit website ↗</b></a>`:m.type==='video'?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls muted loop playsinline preload="metadata" aria-label="${esc(m.title)}"></video>`:`<button data-i="${i}" aria-label="Enlarge ${esc(m.title)}"><img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"></button>`}${m.title&&m.type!=='site'?`<figcaption><b>${esc(m.title)}</b>${esc(m.note||'')}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">View on Instagram ↗</a>`:''}</figcaption>`:''}</figure>`))}`
+      (c.items.length?`${cols(c.wide,c.items.map((m,i)=>`<figure>${m.type==='site'?`<button data-i="${i}" aria-label="See the full ${esc(m.title)} page"><img src="${esc(m.img)}" alt="${esc(m.title)} website" loading="lazy"></button><figcaption><b>${esc(m.title)}</b><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.note)} ↗</a></figcaption>`:m.type==='link'?`<a class="site" href="${esc(m.url)}" target="_blank" rel="noopener" style="background:var(--${m.bg||'blue'})"><span>${esc(m.title)}</span><b>${esc(m.cta||'Visit website')} ↗</b></a>`:m.type==='vcar'?`<div class="vcar">${m.slides.map((f,k)=>`<div><video src="media/dcc-wrapped/${f}.mp4" poster="media/dcc-wrapped/${f}.jpg" controls muted loop playsinline preload="none" aria-label="Slide ${k+1} of ${m.slides.length}"></video><span>${String(k+1).padStart(2,'0')}</span></div>`).join('')}</div>`:m.type==='video'?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls muted loop playsinline preload="metadata" aria-label="${esc(m.title)}"></video>`:`<button data-i="${i}" aria-label="Enlarge ${esc(m.title)}"><img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"></button>`}${m.title&&m.type!=='site'&&m.type!=='link'?`<figcaption><b>${esc(m.title)}</b>${esc(m.note||'')}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">View on Instagram ↗</a>`:''}</figcaption>`:''}</figure>`))}`
       :`<div class="empty"><h3>${c.drive.length?'Full files are on Google Drive':'Samples are being added'}</h3><p style="margin:8px auto 16px">${c.drive.length?'Open the folder above to see every piece.':'This section will show '+esc(c.t.toLowerCase())+' work soon.'}</p><button class="chip" data-cat="all">See all categories</button></div>`);
   }
   if(scroll)$('work').scrollIntoView({behavior:reduce?'auto':'smooth'});
@@ -442,9 +520,14 @@ if(!reduce&&matchMedia('(pointer:fine)').matches){
   view.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
 }
 const dlg=$('dlg');let opener=null;
-view.addEventListener('click',e=>{const b=e.target.closest('.media button');if(!b)return;const m=CATS.find(x=>x.id===cat).items[+b.dataset.i];
-  $('dBody').innerHTML=`<div class="lb"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><b id="dTitle">${esc(m.title||'')}</b><button class="chip" id="dClose">Close</button></div>${m.type==='site'?`<a class="btn lime" href="${esc(m.url)}" target="_blank" rel="noopener" style="justify-self:start">Visit ${esc(m.note)} ↗</a><div class="tall"><img src="${esc(m.full)}" alt="Full page of the ${esc(m.title)} website"></div>`:`<img src="${esc(m.full||m.src)}" alt="${esc(m.title||'')}">`}${m.note&&m.type!=='site'?`<p style="margin:0">${esc(m.note)}</p>`:''}</div>`;
-  $('dClose').onclick=()=>dlg.close();opener=b;dlg.showModal();$('dClose').focus()});
+let lbList=[],lbI=0;
+function lbRender(){const m=lbList[lbI];
+  $('dBody').innerHTML=`<div class="lb"><div class="top"><b id="dTitle">${esc(m.title||'')}</b><div class="nav2">${lbList.length>1?`<button class="chip" id="dPrev" aria-label="Previous">←</button><button class="chip" id="dNext" aria-label="Next">→</button>`:''}<button class="chip" id="dClose">Close</button></div></div>${m.type==='site'?`<a class="btn lime" href="${esc(m.url)}" target="_blank" rel="noopener" style="justify-self:start">Visit ${esc(m.note)} ↗</a><div class="tall"><img src="${esc(m.full)}" alt="Full page of the ${esc(m.title)} website"></div>`:`<img src="${esc(m.full||m.src)}" alt="${esc(m.title||'')}">`}${m.note&&m.type!=='site'?`<p style="margin:0">${esc(m.note)}</p>`:''}</div>`;
+  $('dClose').onclick=()=>dlg.close();if($('dPrev')){$('dPrev').onclick=()=>lbStep(-1);$('dNext').onclick=()=>lbStep(1)}}
+function lbStep(d){lbI=(lbI+d+lbList.length)%lbList.length;lbRender();($('dNext')||$('dClose')).focus()}
+function lbOpen(list,i,from){lbList=list;lbI=i;opener=from;lbRender();if(!dlg.open)dlg.showModal();$('dClose').focus()}
+dlg.addEventListener('keydown',e=>{if(lbList.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();lbStep(e.key==='ArrowLeft'?-1:1)}});
+view.addEventListener('click',e=>{const b=e.target.closest('.media button');if(!b)return;const items=CATS.find(x=>x.id===cat).items;const m=items[+b.dataset.i];const list=items.filter(x=>x.type==='image'||x.type==='site');lbOpen(list,list.indexOf(m),b)});
 dlg.addEventListener('close',()=>{opener&&opener.focus()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
@@ -469,6 +552,42 @@ form.addEventListener('submit',e=>{
   $('copyLead').onclick=()=>navigator.clipboard.writeText(txt).then(()=>$('cl').textContent='Copied. Paste it into an email.',()=>$('cl').textContent='Copy was blocked. Select the text above instead.');
 });
 $('copyMail').onclick=()=>navigator.clipboard.writeText(EMAIL).then(()=>$('copied').textContent='Copied',()=>$('copied').textContent='Select the address to copy');
+
+/* shoots reel */
+const REEL=[...FASHION.slice(0,6),...JEWEL.slice(0,5),...FASHION.slice(6,10),...JEWEL.slice(5)].map(([f,n])=>({type:'image',src:'media/shoots/'+f+'.jpg',title:n,note:f[0]==='m'?'Fashion editorial':'Jewellery campaign',f}));
+const WIDE=['m-closeup','m-spot-wide','m-braids-jacket','m-lean','j-trio','j-bokeh'];
+const reel=$('reel');
+reel.innerHTML=REEL.map((m,i)=>`<button data-i="${i}" class="${WIDE.includes(m.f)?'wide':''}" aria-label="Open ${esc(m.title)}, ${esc(m.note)}"><img src="${esc(m.src)}" alt="${esc(m.note)}: ${esc(m.title)}" loading="${i<4?'eager':'lazy'}" draggable="false"><span>${esc(m.note)}</span></button>`).join('');
+let dragX=null,startL=0,moved=0;
+reel.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragX=e.clientX;startL=reel.scrollLeft;moved=0});
+addEventListener('pointermove',e=>{if(dragX===null)return;const d=e.clientX-dragX;moved=Math.max(moved,Math.abs(d));if(moved>5)reel.classList.add('drag');reel.scrollLeft=startL-d});
+addEventListener('pointerup',()=>{dragX=null;setTimeout(()=>reel.classList.remove('drag'),0)});
+reel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||moved>5){moved=0;return}lbOpen(REEL,+b.dataset.i,b)});
+const rs=d=>reel.scrollBy({left:d*reel.clientWidth*.8,behavior:reduce?'auto':'smooth'});
+$('prev').onclick=()=>rs(-1);$('next').onclick=()=>rs(1);
+reel.addEventListener('keydown',e=>{if(e.target!==reel)return;if(e.key==='ArrowRight'){e.preventDefault();rs(1)}if(e.key==='ArrowLeft'){e.preventDefault();rs(-1)}});
+
+/* effects */
+if(!reduce){
+  letters.forEach((l,i)=>{l.style.animationDelay=(i*45)+'ms';l.classList.add('in')});
+  const prog=$('prog');addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`},{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rev').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('wait');io.observe(el)}});
+  if(matchMedia('(pointer:fine)').matches){
+    const cur=$('cur');let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+    addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('on',!!e.target.closest('a,button,.reel'))},{passive:true});
+    (function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+    document.querySelectorAll('.btn,.arrows button').forEach(b=>{
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+      b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+    reel.addEventListener('pointermove',e=>{const b=e.target.closest('button');if(!b||dragX!==null)return;const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`});
+    reel.addEventListener('pointerout',e=>{const b=e.target.closest('button');if(b&&!b.contains(e.relatedTarget))b.style.transform=''});
+  }
+  /* shape burst on Hire me and the colour blocks */
+  const cols=[P.lime,P.pink,P.violet,P.orange,P.blue];
+  function burst(x,y){for(let i=0;i<14;i++){const d=document.createElement('div');d.className='pop';const s=['50%','0','2px'][i%3];d.style.cssText+=`left:${x}px;top:${y}px;background:${cols[i%5]};border-radius:${s}`;document.body.appendChild(d);const a=Math.random()*Math.PI*2,v=60+Math.random()*90;d.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v}px) rotate(${Math.random()*360}deg) scale(0)`}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>d.remove()}}
+  document.querySelectorAll('a.btn.lime,.blocks div').forEach(b=>b.addEventListener('click',e=>burst(e.clientX,e.clientY)));
+}
 
 /* mobile menu */
 $('menuBtn').onclick=()=>{const o=$('nav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)};
@@ -522,3 +641,5 @@ try{
 </script>
 </body>
 </html>
+
+</body></html>
