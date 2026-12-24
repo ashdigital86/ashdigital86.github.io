@@ -207,6 +207,7 @@ form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
 .vcar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px;background:#0d1b3a}
 .vcar div{flex:none;width:min(260px,70%);scroll-snap-align:start;position:relative}
 .vcar video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#000}
+.vcar img{width:100%;display:block;border-radius:10px}
 .vcar span{position:absolute;left:8px;top:8px;background:#ff7300;color:#fff;font:700 12px var(--text);padding:3px 8px;border-radius:999px}
 /* effects */
 .prog{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),var(--pink),var(--violet),var(--orange));z-index:70;pointer-events:none}
@@ -368,14 +369,6 @@ const FASHION=[['m-kick','Low angle'],['m-closeup','Close-up'],['m-spotlight','S
 const JEWEL=[['j-chair-blue','The throne, blue'],['j-bolt','Bolt pendant'],['j-trio','Group campaign'],['j-cuban','Cuban link'],['j-layers','Layered chains'],['j-chair-red','The throne, pink'],['j-star','Star necklace'],['j-wrists','Wrist stack'],['j-bokeh','Chain detail']];
 const WRAP=['01-cover','02-flights','03-buildings','04-map','05-industries','06-zero-scaffolding','07-savings','08-project-of-the-year','09-projects','10-next-up-2027','11-thank-you'];
 const CATS=[
- {id:'shoots',t:'Shoots',c:'violet',seed:11,d:'Fashion and product shoots: lighting, styling and direction for campaign-ready photos and films.',drive:[{l:'All shoot files',u:'https://drive.google.com/drive/folders/1zZlAB5maPgLAPN-1iU8Yt5J13A_ca0yq'}],items:[
-  ...FASHION.map(([f,n])=>({type:'image',src:'media/shoots/'+f+'.jpg',title:n,note:'Fashion editorial'})),
-  ...JEWEL.map(([f,n])=>({type:'image',src:'media/shoots/'+f+'.jpg',title:n,note:'Jewellery campaign'})),
-  {type:'link',url:'https://drive.google.com/drive/folders/1RqeDdEB1vcIl6X9zS6hYUAb8FtIeyFil',title:"Aphrodite's Reign and Dionysian Night product looks",cta:'Watch on Google Drive',bg:'pink'},
-  {type:'link',url:'https://drive.google.com/drive/folders/1Uj4qCaICCP1OTBpArAp8Pa4s1Y1_q3Il',title:'Jewellery campaign teaser',cta:'Watch on Google Drive',bg:'lime'},
-  {type:'link',url:'https://drive.google.com/drive/folders/17r6FmEdONR_nRIlzrmNsUoPfa18ABrEv',title:'Suffer-e-Coolie, a documentary with subtitles',cta:'Watch on Google Drive',bg:'orange'},
-  {type:'link',url:'https://drive.google.com/drive/folders/1BbY8RYqPJe7BPwzWfq2R-kfm8yCon9b4',title:'Full-resolution product photography',cta:'Open on Google Drive',bg:'blue'}
- ]},
  {id:'video',t:'Video editing',c:'pink',seed:3,d:'Reels and short-form edits, cut for sound-off viewing and strong first seconds.',drive:[{l:'Video edits',u:'https://drive.google.com/drive/folders/1wP9NTKdxP9I0RJswH1biPpDaGr-FO0un'}],items:[
   {type:'video',src:'media/creator-talking-head.mp4',poster:'media/creator-talking-head.jpg',title:'Creator talking-head Reel',note:'Fast-cut Reel with kinetic captions, motion graphics and b-roll.'},
   {type:'video',src:'media/dcc-toronto-venue.mp4',poster:'media/dcc-toronto-venue.jpg',title:'Drone Cleaning Company: Rogers Centre',note:'Job-site Reel cleaning the stadium exterior beside the CN Tower.'},
@@ -400,6 +393,13 @@ const CATS=[
   {type:'video',src:'media/new-year-resolution.mp4',poster:'media/new-year-resolution.jpg',title:'Your New Year\'s resolution has an expiry date',note:'Animated data story on why resolutions fade.'},
   {type:'video',src:'ash-brand-intro.mp4',poster:'ash-brand-intro-thumb.jpg',title:'ash. brand intro',note:'Kinetic type and shape animation in the Chromatic Future palette.'}
  ]},
+ {id:'carousels',t:'Carousels',c:'violet',seed:23,wide:1,d:'Multi-slide Instagram carousels that keep people swiping.',drive:[{l:'Carousels',u:'https://drive.google.com/drive/folders/1kHEfW2gshCWAjPcyLP17AXzAYGOYfMD1'}],items:[
+  {type:'vcar',title:'Drone Cleaning Company: 2026 Wrapped',note:'Eleven-slide animated video carousel recapping the year: flights, buildings, savings and the project of the year. Swipe through the slides.',slides:WRAP},
+  {type:'vcar',imgs:6,base:'ss-one-number',title:'SmartSpace: one number, the whole building',note:'Six-slide introduction to a one-stop facility management service.'},
+  {type:'vcar',imgs:4,base:'noa-blush',title:'NOA: blush carousel',note:'Four slides of bold one-liners over close-up product shots.'},
+  {type:'vcar',imgs:4,base:'ss-post-construction',title:'SmartSpace: post-construction cleanup',note:'Four-slide service explainer, from build finish to move-in.'},
+  {type:'vcar',imgs:4,base:'pick-one',title:'Pick one and follow it to the end',note:'Swipe-through game linking drinks to lip gloss shades.'}
+ ]},
  {id:'social',t:'Social media posts',c:'blue',seed:7,d:'Feed posts, stories and graphics designed for Instagram and other platforms.',drive:[{l:'Post designs',u:'https://drive.google.com/drive/folders/1QEgCwBXCOLQ6PGMIdxWdW46sza6RmBfD'}],items:[
   {type:'video',src:'media/dcc-case-study.mp4',poster:'media/dcc-case-study.jpg',title:'Drone Cleaning Company: case study post',note:'Animated results post for a hotel exterior project in Bolton, Ontario.'},
   {type:'image',src:'media/pinkbeauty-trap-me.jpg',title:'Pink Beauty: how to trap me',note:'Playful product post with a car boot full of serums.'},
@@ -418,23 +418,6 @@ const CATS=[
   {type:'image',src:'media/imperium.jpg',title:'Imperium: fragrance',note:'Clean, high-contrast product post.'},
   {type:'image',src:'media/august-calendar.jpg',title:'August photo calendar',note:'Lifestyle post styled as a phone calendar.'}
  ]},
- {id:'carousels',t:'Carousels',c:'violet',seed:23,wide:1,d:'Multi-slide Instagram carousels that keep people swiping.',drive:[{l:'Carousels',u:'https://drive.google.com/drive/folders/1kHEfW2gshCWAjPcyLP17AXzAYGOYfMD1'}],items:[
-  {type:'vcar',title:'Drone Cleaning Company: 2026 Wrapped',note:'Eleven-slide animated video carousel recapping the year: flights, buildings, savings and the project of the year. Swipe through the slides.',slides:WRAP},
-  {type:'image',src:'media/carousel-ss-one-number-sm.jpg',title:'SmartSpace: one number, the whole building',note:'Six-slide introduction to a one-stop facility management service.',full:'media/carousel-ss-one-number.jpg'},
-  {type:'image',src:'media/carousel-noa-blush-sm.jpg',title:'NOA: blush carousel',note:'Four slides of bold one-liners over close-up product shots.',full:'media/carousel-noa-blush.jpg'},
-  {type:'image',src:'media/carousel-ss-post-construction-sm.jpg',title:'SmartSpace: post-construction cleanup',note:'Four-slide service explainer, from build finish to move-in.',full:'media/carousel-ss-post-construction.jpg'},
-  {type:'image',src:'media/carousel-pick-one-sm.jpg',title:'Pick one and follow it to the end',note:'Swipe-through game linking drinks to lip gloss shades.',full:'media/carousel-pick-one.jpg'}
- ]},
- {id:'branding',t:'Branding & logos',c:'lime',seed:29,d:'Logos and brand identities: marks, colours and the look that ties a brand together.',drive:[{l:'Branding',u:'https://drive.google.com/drive/folders/1HbtkhkzHSXHGieTcu1oDyYMwwOYVyGl6'},{l:'Logos',u:'https://drive.google.com/drive/folders/1rBnF24EMbg4SVjElOYVBT-W4iZIHICFO'}],items:[
-  {type:'image',src:'media/smashd-poster.jpg',title:'Smash\'d: burger brand poster',note:'Character-led identity for a smash burger brand.'},
-  {type:'image',src:'media/smashd-menu.jpg',title:'Smash\'d: menu',note:'Menu design in the brand colours.'},
-  {type:'image',src:'media/smashd-cups.jpg',title:'Smash\'d: cups',note:'Packaging mock-up.'},
-  {type:'image',src:'media/bonbon-brand-board.jpg',title:'Bonbon: brand board',note:'Hair-treat brand identity in candy pinks.'},
-  {type:'image',src:'media/glowwell-brand-board.jpg',title:'Glowwell: brand board',note:'Wellness brand identity built on a single sunny yellow.'},
-  {type:'image',src:'media/piri-piri-logo.jpg',title:'Piri Piri: logo and packaging',note:'Logo and matchbox-style packaging.'},
-  {type:'image',src:'media/skin-fairy-logo.jpg',title:'Skin Fairy Collective: logo and branding',note:'Logo with an editorial brand moodboard.'},
-  {type:'image',src:'media/paloma-logo.jpg',title:'Paloma Mediterranean Retreat: logo',note:'Logo for a retreat brand.'}
- ]},
  {id:'web',t:'Website design',c:'blue',seed:5,d:'Websites I have worked on. Open a screenshot to scroll the full page, or visit the live site.',drive:[],items:[
   {type:'site',img:'media/site-dcc.jpg',full:'media/site-dcc-full.jpg',url:'https://www.dronecleaningcompany.io',title:'Drone Cleaning Company',note:'dronecleaningcompany.io'},
   {type:'site',img:'media/site-unscroll.jpg',full:'media/site-unscroll-full.jpg',url:'https://unscrollmarketing.vercel.app',title:'UNSCROLL Marketing',note:'unscrollmarketing.vercel.app'},
@@ -450,7 +433,25 @@ const CATS=[
   {type:'image',src:'media/page-prosonwheels.jpg',title:'@prosonwheelsrs',note:'Pros on Wheels: tennis coaching Reels and camp highlights.',url:'https://www.instagram.com/prosonwheelsrs/'},
   {type:'image',src:'media/page-ashdraftss.jpg',title:'@ashdraftss._',note:'My own page: lifestyle, product and café content.',url:'https://www.instagram.com/ashdraftss._/'},
   {type:'image',src:'media/page-krisp.jpg',title:'Krisp',note:'Krisp: live chat and AI support app, with product Reels, explainer carousels and pricing posts.'}
- ]}
+ ]},
+ {id:'shoots',t:'Shoots',c:'violet',seed:11,d:'Fashion and product shoots: lighting, styling and direction for campaign-ready photos and films.',drive:[{l:'All shoot files',u:'https://drive.google.com/drive/folders/1zZlAB5maPgLAPN-1iU8Yt5J13A_ca0yq'}],items:[
+  ...FASHION.map(([f,n])=>({type:'image',src:'media/shoots/'+f+'.jpg',title:n,note:'Fashion editorial'})),
+  ...JEWEL.map(([f,n])=>({type:'image',src:'media/shoots/'+f+'.jpg',title:n,note:'Jewellery campaign'})),
+  {type:'link',url:'https://drive.google.com/drive/folders/1RqeDdEB1vcIl6X9zS6hYUAb8FtIeyFil',title:"Aphrodite's Reign and Dionysian Night product looks",cta:'Watch on Google Drive',bg:'pink'},
+  {type:'link',url:'https://drive.google.com/drive/folders/1Uj4qCaICCP1OTBpArAp8Pa4s1Y1_q3Il',title:'Jewellery campaign teaser',cta:'Watch on Google Drive',bg:'lime'},
+  {type:'link',url:'https://drive.google.com/drive/folders/17r6FmEdONR_nRIlzrmNsUoPfa18ABrEv',title:'Suffer-e-Coolie, a documentary with subtitles',cta:'Watch on Google Drive',bg:'orange'},
+  {type:'link',url:'https://drive.google.com/drive/folders/1BbY8RYqPJe7BPwzWfq2R-kfm8yCon9b4',title:'Full-resolution product photography',cta:'Open on Google Drive',bg:'blue'}
+ ]},
+ {id:'branding',t:'Branding & logos',c:'lime',seed:29,d:'Logos and brand identities: marks, colours and the look that ties a brand together.',drive:[{l:'Branding',u:'https://drive.google.com/drive/folders/1HbtkhkzHSXHGieTcu1oDyYMwwOYVyGl6'},{l:'Logos',u:'https://drive.google.com/drive/folders/1rBnF24EMbg4SVjElOYVBT-W4iZIHICFO'}],items:[
+  {type:'image',src:'media/smashd-poster.jpg',title:'Smash\'d: burger brand poster',note:'Character-led identity for a smash burger brand.'},
+  {type:'image',src:'media/smashd-menu.jpg',title:'Smash\'d: menu',note:'Menu design in the brand colours.'},
+  {type:'image',src:'media/smashd-cups.jpg',title:'Smash\'d: cups',note:'Packaging mock-up.'},
+  {type:'image',src:'media/bonbon-brand-board.jpg',title:'Bonbon: brand board',note:'Hair-treat brand identity in candy pinks.'},
+  {type:'image',src:'media/glowwell-brand-board.jpg',title:'Glowwell: brand board',note:'Wellness brand identity built on a single sunny yellow.'},
+  {type:'image',src:'media/piri-piri-logo.jpg',title:'Piri Piri: logo and packaging',note:'Logo and matchbox-style packaging.'},
+  {type:'image',src:'media/skin-fairy-logo.jpg',title:'Skin Fairy Collective: logo and branding',note:'Logo with an editorial brand moodboard.'},
+  {type:'image',src:'media/paloma-logo.jpg',title:'Paloma Mediterranean Retreat: logo',note:'Logo for a retreat brand.'}
+ ]},
 ];
 /* seeded art for each project */
 function rnd(s){return()=>(s=s*16807%2147483647)/2147483647}
@@ -502,7 +503,7 @@ function show(id,scroll){
   }else{
     const c=CATS.find(x=>x.id===cat),dk=c.c==='violet';
     view.innerHTML=`<div class="ctop" style="background:var(--${c.c});color:${dk?P.ivory:P.ink}"><div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>${c.drive.length?`<div class="cta">${c.drive.map(d=>`<a class="btn" href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.l)} on Google Drive ↗</a>`).join('')}</div>`:''}</div>`+
-      (c.items.length?`${cols(c.wide,c.items.map((m,i)=>`<figure>${m.type==='site'?`<button data-i="${i}" aria-label="See the full ${esc(m.title)} page"><img src="${esc(m.img)}" alt="${esc(m.title)} website" loading="lazy"></button><figcaption><b>${esc(m.title)}</b><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.note)} ↗</a></figcaption>`:m.type==='link'?`<a class="site" href="${esc(m.url)}" target="_blank" rel="noopener" style="background:var(--${m.bg||'blue'})"><span>${esc(m.title)}</span><b>${esc(m.cta||'Visit website')} ↗</b></a>`:m.type==='vcar'?`<div class="vcar">${m.slides.map((f,k)=>`<div><video src="media/dcc-wrapped/${f}.mp4" poster="media/dcc-wrapped/${f}.jpg" controls muted loop playsinline preload="none" aria-label="Slide ${k+1} of ${m.slides.length}"></video><span>${String(k+1).padStart(2,'0')}</span></div>`).join('')}</div>`:m.type==='video'?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls muted loop playsinline preload="metadata" aria-label="${esc(m.title)}"></video>`:`<button data-i="${i}" aria-label="Enlarge ${esc(m.title)}"><img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"></button>`}${m.title&&m.type!=='site'&&m.type!=='link'?`<figcaption><b>${esc(m.title)}</b>${esc(m.note||'')}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">View on Instagram ↗</a>`:''}</figcaption>`:''}</figure>`))}`
+      (c.items.length?`${cols(c.wide,c.items.map((m,i)=>`<figure>${m.type==='site'?`<button data-i="${i}" aria-label="See the full ${esc(m.title)} page"><img src="${esc(m.img)}" alt="${esc(m.title)} website" loading="lazy"></button><figcaption><b>${esc(m.title)}</b><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.note)} ↗</a></figcaption>`:m.type==='link'?`<a class="site" href="${esc(m.url)}" target="_blank" rel="noopener" style="background:var(--${m.bg||'blue'})"><span>${esc(m.title)}</span><b>${esc(m.cta||'Visit website')} ↗</b></a>`:m.type==='vcar'?`<div class="vcar" tabindex="0" aria-label="${esc(m.title)}: swipe through the slides">${m.slides?m.slides.map((f,k)=>`<div><video src="media/dcc-wrapped/${f}.mp4" poster="media/dcc-wrapped/${f}.jpg" controls muted loop playsinline preload="none" aria-label="Slide ${k+1} of ${m.slides.length}"></video><span>${String(k+1).padStart(2,'0')}</span></div>`).join(''):[...Array(m.imgs)].map((_,k)=>`<div><img src="media/carousels/${m.base}-${String(k+1).padStart(2,'0')}.jpg" alt="${esc(m.title)}, slide ${k+1} of ${m.imgs}" loading="lazy"><span>${String(k+1).padStart(2,'0')}</span></div>`).join('')}</div>`:m.type==='video'?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls muted loop playsinline preload="metadata" aria-label="${esc(m.title)}"></video>`:`<button data-i="${i}" aria-label="Enlarge ${esc(m.title)}"><img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"></button>`}${m.title&&m.type!=='site'&&m.type!=='link'?`<figcaption><b>${esc(m.title)}</b>${esc(m.note||'')}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">View on Instagram ↗</a>`:''}</figcaption>`:''}</figure>`))}`
       :`<div class="empty"><h3>${c.drive.length?'Full files are on Google Drive':'Samples are being added'}</h3><p style="margin:8px auto 16px">${c.drive.length?'Open the folder above to see every piece.':'This section will show '+esc(c.t.toLowerCase())+' work soon.'}</p><button class="chip" data-cat="all">See all categories</button></div>`);
   }
   if(scroll)$('work').scrollIntoView({behavior:reduce?'auto':'smooth'});
