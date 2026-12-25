@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noimageindex">
 <title>ash. Chromatic Future</title>
 <link rel="artifact-thumbnail" href="thumb2.jpg">
 <meta name="claude:search" content="A colourful portfolio website for Asmita Akram, a social media marketer, designer and shoot creative, led by electric blue on black. Visitors spin a 3D abstract sculpture, swipe a strip of fashion and jewellery shoot photos, browse work by category such as shoots, social media posts, carousels, video editing, animation, branding and websites, and send a hiring message. It resembles a bold creative portfolio with kinetic type, motion effects and colour-blocked sections.">
@@ -234,6 +235,11 @@ form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
 .btn{will-change:transform}
 .pop{position:fixed;pointer-events:none;z-index:90;width:14px;height:14px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* protect work: no saving, dragging or long-press menus on media */
+img,video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#view figure,.vcar>div,.lb{position:relative}
+#view figure::after,.vcar>div::after{content:"© Asmita Akram";position:absolute;right:10px;bottom:46px;font:600 11px/1 var(--text,sans-serif);color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -348,7 +354,7 @@ form.lead,.done,dialog{background:var(--ink);color:var(--ivory)}
       <a class="logo" href="#top">ash.</a>
       <nav aria-label="Footer"><a href="#reel-band">Shoots</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="mailto:ashdigital86@gmail.com">ashdigital86@gmail.com</a><a href="https://www.instagram.com/ashdraftss._/" target="_blank" rel="noopener">Instagram ↗</a></nav>
       </div>
-    <div class="fine"><span>© 2026 Asmita Akram. Social media marketing &amp; design.</span></div>
+    <div class="fine"><span>© 2026 Asmita Akram. Social media marketing &amp; design. All work shown is protected: do not copy, download or reuse without written permission.</span></div>
   </div>
 </footer>
 
@@ -501,7 +507,7 @@ function show(id,scroll){
   }else{
     const c=CATS.find(x=>x.id===cat),dk=c.c==='violet';
     view.innerHTML=`<div class="ctop" style="background:var(--${c.c});color:${dk?P.ivory:P.ink}"><div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div>${c.drive.length?`<div class="cta">${c.drive.map(d=>`<a class="btn" href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.l)} on Google Drive ↗</a>`).join('')}</div>`:''}</div>`+
-      (c.items.length?`${cols(c.wide,c.items.map((m,i)=>`<figure>${m.type==='site'?`<button data-i="${i}" aria-label="See the full ${esc(m.title)} page"><img src="${esc(m.img)}" alt="${esc(m.title)} website" loading="lazy"></button><figcaption><b>${esc(m.title)}</b><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.note)} ↗</a></figcaption>`:m.type==='link'?`<a class="site" href="${esc(m.url)}" target="_blank" rel="noopener" style="background:var(--${m.bg||'blue'})"><span>${esc(m.title)}</span><b>${esc(m.cta||'Visit website')} ↗</b></a>`:m.type==='vcar'?`<div class="vcar" tabindex="0" aria-label="${esc(m.title)}: swipe through the slides">${m.slides?m.slides.map((f,k)=>`<div>${['04-map','05-industries','10-next-up-2027'].includes(f)?`<video src="media/dcc-wrapped/${f}.mp4" poster="media/dcc-wrapped/${f}.jpg" controls muted loop playsinline preload="none" aria-label="Slide ${k+1} of ${m.slides.length}"></video>`:`<img src="media/dcc-wrapped/${f}.jpg" alt="Slide ${k+1} of ${m.slides.length}" loading="lazy" style="aspect-ratio:4/5;object-fit:cover">`}<span>${String(k+1).padStart(2,'0')}</span></div>`).join(''):[...Array(m.imgs)].map((_,k)=>`<div><img src="media/carousels/${m.base}-${String(k+1).padStart(2,'0')}.jpg" alt="${esc(m.title)}, slide ${k+1} of ${m.imgs}" loading="lazy"><span>${String(k+1).padStart(2,'0')}</span></div>`).join('')}</div>`:m.type==='video'?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls muted loop playsinline preload="metadata" aria-label="${esc(m.title)}"></video>`:`<button data-i="${i}" aria-label="Enlarge ${esc(m.title)}"><img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"></button>`}${m.title&&m.type!=='site'&&m.type!=='link'?`<figcaption><b>${esc(m.title)}</b>${esc(m.note||'')}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">View on Instagram ↗</a>`:''}</figcaption>`:''}</figure>`))}`
+      (c.items.length?`${cols(c.wide,c.items.map((m,i)=>`<figure>${m.type==='site'?`<button data-i="${i}" aria-label="See the full ${esc(m.title)} page"><img src="${esc(m.img)}" alt="${esc(m.title)} website" loading="lazy"></button><figcaption><b>${esc(m.title)}</b><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.note)} ↗</a></figcaption>`:m.type==='link'?`<a class="site" href="${esc(m.url)}" target="_blank" rel="noopener" style="background:var(--${m.bg||'blue'})"><span>${esc(m.title)}</span><b>${esc(m.cta||'Visit website')} ↗</b></a>`:m.type==='vcar'?`<div class="vcar" tabindex="0" aria-label="${esc(m.title)}: swipe through the slides">${m.slides?m.slides.map((f,k)=>`<div>${['04-map','05-industries','10-next-up-2027'].includes(f)?`<video src="media/dcc-wrapped/${f}.mp4" poster="media/dcc-wrapped/${f}.jpg" controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture muted loop playsinline preload="none" aria-label="Slide ${k+1} of ${m.slides.length}"></video>`:`<img src="media/dcc-wrapped/${f}.jpg" alt="Slide ${k+1} of ${m.slides.length}" loading="lazy" style="aspect-ratio:4/5;object-fit:cover">`}<span>${String(k+1).padStart(2,'0')}</span></div>`).join(''):[...Array(m.imgs)].map((_,k)=>`<div><img src="media/carousels/${m.base}-${String(k+1).padStart(2,'0')}.jpg" alt="${esc(m.title)}, slide ${k+1} of ${m.imgs}" loading="lazy"><span>${String(k+1).padStart(2,'0')}</span></div>`).join('')}</div>`:m.type==='video'?`<video src="${esc(m.src)}" ${m.poster?`poster="${esc(m.poster)}"`:''} controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture muted loop playsinline preload="metadata" aria-label="${esc(m.title)}"></video>`:`<button data-i="${i}" aria-label="Enlarge ${esc(m.title)}"><img src="${esc(m.src)}" alt="${esc(m.title)}" loading="lazy"></button>`}${m.title&&m.type!=='site'&&m.type!=='link'?`<figcaption><b>${esc(m.title)}</b>${esc(m.note||'')}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">View on Instagram ↗</a>`:''}</figcaption>`:''}</figure>`))}`
       :`<div class="empty"><h3>${c.drive.length?'Full files are on Google Drive':'Samples are being added'}</h3><p style="margin:8px auto 16px">${c.drive.length?'Open the folder above to see every piece.':'This section will show '+esc(c.t.toLowerCase())+' work soon.'}</p><button class="chip" data-cat="all">See all categories</button></div>`);
   }
   if(scroll)$('work').scrollIntoView({behavior:reduce?'auto':'smooth'});
@@ -638,6 +644,12 @@ try{
 }catch(e){fallback()}
 }
 </script>
+<script>{
+const media=e=>e.target.closest&&e.target.closest('img,video,figure,.vcar,.lb');
+addEventListener('contextmenu',e=>{if(media(e))e.preventDefault()});
+addEventListener('dragstart',e=>{if(media(e))e.preventDefault()});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==='s')e.preventDefault()});
+}</script>
 </body>
 </html>
 
